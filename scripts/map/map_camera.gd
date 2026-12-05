@@ -7,7 +7,7 @@ class_name MapCamera
 
 @export_group("Zoom")
 @export_range(0.2, 1.5, 0.05) var min_zoom: float = 0.45
-@export_range(0.5, 3.0, 0.05) var max_zoom: float = 1.4
+@export_range(0.5, 3.0, 0.05) var max_zoom: float = 5.0
 @export_range(1.01, 1.5, 0.01) var zoom_factor: float = 1.1
 
 @export_group("Movement")

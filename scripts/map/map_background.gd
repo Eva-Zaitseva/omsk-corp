@@ -1,3 +1,4 @@
+
 @tool
 extends Node2D
 class_name MapBackground
@@ -24,6 +25,11 @@ class_name MapBackground
 		border_color = value
 		queue_redraw()
 
+@export var corner_color: Color = Color("#6c9eb5"):
+	set(value):
+		corner_color = value
+		queue_redraw()
+
 @export_group("Grid")
 @export var show_grid: bool = true:
 	set(value):
@@ -37,16 +43,17 @@ class_name MapBackground
 
 
 func _draw() -> void:
-	# Основное поле
+	# Фон карты.
 	draw_rect(
 		Rect2(Vector2.ZERO, map_size),
 		background_color,
 		true
 	)
 
-	# Координатная сетка
+	# Координатная сетка.
 	if show_grid and grid_step > 0:
 		var x := 0
+
 		while x <= int(map_size.x):
 			draw_line(
 				Vector2(x, 0),
@@ -57,6 +64,7 @@ func _draw() -> void:
 			x += grid_step
 
 		var y := 0
+
 		while y <= int(map_size.y):
 			draw_line(
 				Vector2(0, y),
@@ -66,7 +74,7 @@ func _draw() -> void:
 			)
 			y += grid_step
 
-	# Граница карты
+	# Граница карты.
 	draw_rect(
 		Rect2(Vector2.ZERO, map_size),
 		border_color,
@@ -74,14 +82,13 @@ func _draw() -> void:
 		3.0
 	)
 
-	# Угловые метки
+	# Угловые метки.
 	var mark_size := 35.0
-	var mark_color := Color("#6c9eb5")
 
-	_draw_corner(Vector2.ZERO, mark_size, mark_color, 1, 1)
-	_draw_corner(Vector2(map_size.x, 0), mark_size, mark_color, -1, 1)
-	_draw_corner(Vector2(0, map_size.y), mark_size, mark_color, 1, -1)
-	_draw_corner(map_size, mark_size, mark_color, -1, -1)
+	_draw_corner(Vector2.ZERO, mark_size, corner_color, 1, 1)
+	_draw_corner(Vector2(map_size.x, 0), mark_size, corner_color, -1, 1)
+	_draw_corner(Vector2(0, map_size.y), mark_size, corner_color, 1, -1)
+	_draw_corner(map_size, mark_size, corner_color, -1, -1)
 
 
 func _draw_corner(
@@ -97,6 +104,7 @@ func _draw_corner(
 		color,
 		3.0
 	)
+
 	draw_line(
 		point,
 		point + Vector2(0, mark_size * direction_y),

@@ -1,12 +1,27 @@
 [gd_scene format=3 uid="uid://b7xi8iixr4oup"]
 
 [ext_resource type="Script" uid="uid://b8vfcpydgxpq6" path="res://scripts/map/map_background.gd" id="1_bg"]
+[ext_resource type="Script" uid="uid://djd8cflh5q7n5" path="res://scripts/map/map_theme_controller.gd" id="1_m8rg3"]
 [ext_resource type="Script" uid="uid://dj3x1sgu63apy" path="res://scripts/map/map_camera.gd" id="2_cam"]
+[ext_resource type="Script" uid="uid://biuifx7x2v14t" path="res://scripts/map/river_map.gd" id="3_hmuwv"]
+[ext_resource type="Script" uid="uid://chg4dggbds6aw" path="res://scripts/districts/district_map.gd" id="3_x0p5q"]
+[ext_resource type="Script" uid="uid://cykoubdc16dqt" path="res://scripts/roads/road_map.gd" id="4_wpf3x"]
 
 [node name="OmskMap" type="Node2D" unique_id=263615989]
+script = ExtResource("1_m8rg3")
 
 [node name="MapBackground" type="Node2D" parent="." unique_id=646162732]
 script = ExtResource("1_bg")
+corner_color = null
+
+[node name="RiverMap" type="Node2D" parent="." unique_id=1786264751]
+script = ExtResource("3_hmuwv")
+
+[node name="DistrictMap" type="Node2D" parent="." unique_id=960637820]
+script = ExtResource("3_x0p5q")
+
+[node name="RoadMap" type="Node2D" parent="." unique_id=392292654]
+script = ExtResource("4_wpf3x")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1920141765]
 script = ExtResource("2_cam")
