@@ -15,11 +15,19 @@ signal district_deselected
 @export var fill_alpha: float = 0.68
 @export var selection_color: Color = Color("#D8F5FF")
 
+@export_group("City lights")
+@export var lights_enabled: bool = false
+@export_range(10, 80, 1) var light_spacing: int = 24
+@export_range(1.0, 5.0, 0.5) var light_size: float = 1.8
+@export_range(10, 100, 5) var offroad_light_spacing: int = 25
+
 var districts: Array[Dictionary] = []
 var district_lines: Array[Line2D] = []
 
 var selected_district_name: String = ""
 var selected_lines: Array[Line2D] = []
+
+var lights_overlay: RoadLightsOverlay
 
 const DISTRICT_COLORS = {
 	"Центральный": Color("#345D70"),
@@ -31,8 +39,21 @@ const DISTRICT_COLORS = {
 
 const DISTRICTS_PATH := "res://data/districts/omsk_districts.geojson"
 
+const LIGHT_LOW_DENSITY := 0.15
+const LIGHT_MEDIUM_DENSITY := 0.50
+const LIGHT_HIGH_DENSITY := 0.90
+
+const LIGHT_COLOR := Color("#FFD36A")
+const LIGHT_GLOW_COLOR := Color("#FFB83F")
+
 
 func _ready() -> void:
+	lights_overlay = RoadLightsOverlay.new()
+	lights_overlay.name = "RoadLightsOverlay"
+	lights_overlay.z_index = 20
+	lights_overlay.z_as_relative = false
+	add_child(lights_overlay)
+
 	load_districts()
 
 
@@ -166,10 +187,17 @@ func load_districts() -> void:
 		districts.append({
 			"name": district_name,
 			"polygons": district_polygons,
-			"color": _get_district_color(district_name)
+			"color": _get_district_color(district_name),
+			"lighting_level": "unknown",
+			"lights": []
 		})
 
+	# Генерируем постоянные координаты огней.
 	_create_district_lines()
+
+# Генерируем огни вдоль дорог после загрузки всех узлов карты.
+	call_deferred("_generate_road_lights")
+
 	queue_redraw()
 
 	print("Загружено округов: ", districts.size())
@@ -229,6 +257,336 @@ func update_district_colors() -> void:
 	for line in district_lines:
 		if is_instance_valid(line):
 			line.default_color = border_color
+		if lights_overlay != null:
+			lights_overlay.refresh()
+	queue_redraw()
+
+
+# Генерация огней внутри геометрии одного округа.
+func _generate_district_lights(
+	district: Dictionary,
+	spacing: float = -1.0
+) -> Array:
+	var result: Array = []
+
+	var polygons: Array = district["polygons"]
+
+	if polygons.is_empty():
+		return result
+
+	var min_x: float = INF
+	var max_x: float = -INF
+	var min_y: float = INF
+	var max_y: float = -INF
+
+	for polygon in polygons:
+		var outer: PackedVector2Array = polygon["outer"]
+
+		for point in outer:
+			min_x = minf(min_x, point.x)
+			max_x = maxf(max_x, point.x)
+			min_y = minf(min_y, point.y)
+			max_y = maxf(max_y, point.y)
+
+	if min_x >= max_x or min_y >= max_y:
+		return result
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(str(district["name"]))
+
+	var step := maxf(
+		spacing if spacing > 0.0 else float(light_spacing),
+		15.0
+	)
+
+	var x := min_x
+	while x <= max_x:
+		var y := min_y
+
+		while y <= max_y:
+			var point := Vector2(
+				x + rng.randf_range(-step * 0.35, step * 0.35),
+				y + rng.randf_range(-step * 0.35, step * 0.35)
+			)
+
+			if _is_point_in_district(point, district):
+				result.append({
+					"position": point,
+					"type": "offroad",
+					"threshold": rng.randf(),
+					"size": rng.randf_range(0.7, 1.3),
+					"brightness": rng.randf_range(0.65, 1.0)
+				})
+
+			y += step
+
+		x += step
+
+	print(
+		"Огней сгенерировано для округа ",
+		district["name"],
+		": ",
+		result.size()
+	)
+
+	return result
+
+
+# Генерация огней вдоль реальной дорожной сети.
+func _generate_road_lights() -> void:
+	var road_map := get_parent().get_node_or_null("RoadMap") as RoadMap
+
+	if road_map == null:
+		push_error("DistrictMap: не найден узел RoadMap")
+		return
+
+	if road_map.roads.is_empty():
+		push_error("DistrictMap: дорожная сеть пуста")
+		return
+
+	# Очищаем старые огни.
+	var used_positions: Array[Dictionary] = []
+
+	for i in range(districts.size()):
+		var district: Dictionary = districts[i]
+		district["lights"] = []
+		districts[i] = district
+		used_positions.append({})
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("OmskRoadLights")
+
+	var total_lights := 0
+
+	for road in road_map.roads:
+		var points: PackedVector2Array = road["points"]
+		var road_type: String = str(road["type"])
+
+		if points.size() < 2:
+			continue
+
+		var spacing := _get_road_light_spacing(road_type)
+		var distance_until_next := spacing
+
+		for point_index in range(1, points.size()):
+			var start_point := points[point_index - 1]
+			var end_point := points[point_index]
+
+			var segment_length := start_point.distance_to(end_point)
+
+			if segment_length <= 0.001:
+				continue
+
+			var travelled := 0.0
+
+			while travelled + distance_until_next <= segment_length:
+				travelled += distance_until_next
+
+				var road_position := start_point.lerp(
+					end_point,
+					travelled / segment_length
+				)
+
+				# Переводим координаты из RoadMap в DistrictMap.
+				var map_position := to_local(
+					road_map.to_global(road_position)
+				)
+
+				var district_index := _find_district_index(map_position)
+
+				if district_index >= 0:
+					var cell_key := (
+						str(roundi(map_position.x / 10.0))
+						+ ":"
+						+ str(roundi(map_position.y / 10.0))
+					)
+
+					var used: Dictionary = used_positions[district_index]
+
+					if not used.has(cell_key):
+						used[cell_key] = true
+						used_positions[district_index] = used
+
+						var district: Dictionary = districts[district_index]
+						var lights: Array = district["lights"]
+
+						lights.append({
+							"position": map_position,
+							"type": "road",
+							"threshold": rng.randf(),
+							"size": rng.randf_range(0.7, 1.3),
+							"brightness": rng.randf_range(0.65, 1.0)
+						})
+
+						district["lights"] = lights
+						districts[district_index] = district
+
+						total_lights += 1
+
+				distance_until_next = spacing
+
+			distance_until_next -= segment_length - travelled
+
+
+# Добавляем дополнительные огни внутри кварталов.
+
+	# Добавляем дополнительные огни внутри кварталов.
+	var offroad_total := 0
+
+	for i in range(districts.size()):
+		var district: Dictionary = districts[i]
+
+		var extra_lights := _generate_district_lights(
+			district,
+			float(offroad_light_spacing)
+		)
+
+		var combined_lights: Array = district["lights"]
+
+		for light in extra_lights:
+			var position: Vector2 = light["position"]
+			var too_close := false
+
+			# Не размещаем дополнительные фонари непосредственно возле дорог.
+			if _is_near_road(position, road_map, 12.0):
+				continue
+
+			# Проверяем, нет ли рядом другого фонаря.
+			for existing_light in combined_lights:
+				var existing_position: Vector2 = existing_light["position"]
+
+				if position.distance_to(existing_position) < 14.0:
+					too_close = true
+					break
+
+			if too_close:
+				continue
+
+			var extra_light: Dictionary = light.duplicate()
+
+			# Дополнительные огни немного слабее основных.
+			extra_light["size"] = float(extra_light["size"]) * 0.85
+			extra_light["brightness"] = float(extra_light["brightness"]) * 0.85
+
+			combined_lights.append(extra_light)
+			offroad_total += 1
+
+		district["lights"] = combined_lights
+		districts[i] = district
+
+	print("Дополнительных огней вне дорог: ", offroad_total)
+
+
+
+	for district in districts:
+		print(
+			"Огней вдоль дорог для округа ",
+			district["name"],
+			": ",
+			district["lights"].size()
+		)
+
+	print("Всего огней вдоль дорог: ", total_lights)
+
+	if lights_overlay != null:
+		lights_overlay.configure(
+			districts,
+			lights_enabled,
+			light_size
+	)
+	
+	queue_redraw()
+
+
+# Проверяем, находится ли точка слишком близко к любой дороге.
+func _is_near_road(
+	point: Vector2,
+	road_map: RoadMap,
+	min_distance: float
+) -> bool:
+	# Переводим координату в локальную систему RoadMap.
+	var road_point := road_map.to_local(to_global(point))
+	var min_distance_squared := min_distance * min_distance
+
+	for road in road_map.roads:
+		var points: PackedVector2Array = road["points"]
+
+		for i in range(1, points.size()):
+			var start_point: Vector2 = points[i - 1]
+			var end_point: Vector2 = points[i]
+
+			var segment := end_point - start_point
+			var segment_length_squared := segment.length_squared()
+
+			if segment_length_squared <= 0.001:
+				continue
+
+			var t := clampf(
+				(road_point - start_point).dot(segment)
+				/ segment_length_squared,
+				0.0,
+				1.0
+			)
+
+			var closest_point := start_point + segment * t
+
+			if road_point.distance_squared_to(closest_point) < min_distance_squared:
+				return true
+
+	return false
+
+
+# Расстояние между огнями в зависимости от типа дороги.
+func _get_road_light_spacing(road_type: String) -> float:
+	match road_type:
+		"trunk":
+			return float(light_spacing) * 1.35
+		"primary":
+			return float(light_spacing) * 1.15
+		"secondary":
+			return float(light_spacing)
+		"tertiary":
+			return float(light_spacing) * 0.85
+		"residential", "unclassified", "living_street":
+			return float(light_spacing) * 0.75
+		"service":
+			return float(light_spacing) * 0.65
+
+	return float(light_spacing)
+
+
+# Определяем округ, которому принадлежит точка.
+func _find_district_index(point: Vector2) -> int:
+	for i in range(districts.size()):
+		var district: Dictionary = districts[i]
+
+		if _is_point_in_district(point, district):
+			return i
+
+	return -1
+
+
+func _get_light_density(level: String) -> float:
+	match level:
+		"low":
+			return LIGHT_LOW_DENSITY
+		"medium":
+			return LIGHT_MEDIUM_DENSITY
+		"high":
+			return LIGHT_HIGH_DENSITY
+		_:
+			return 0.0
+
+
+func set_lights_enabled(enabled: bool) -> void:
+	lights_enabled = enabled
+
+	if lights_overlay != null:
+		lights_overlay.configure(
+			districts,
+			lights_enabled,
+			light_size
+		)
 
 	queue_redraw()
 
@@ -277,6 +635,7 @@ func _get_district_color(district_name: String) -> Color:
 
 
 func _draw() -> void:
+	# Сначала рисуем заливки округов.
 	for district in districts:
 		var fill: Color = district["color"]
 		fill.a = fill_alpha
@@ -307,7 +666,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	var mouse_position := to_local(get_global_mouse_position())
 
-	# Проверяем округа в обратном порядке.
 	for i in range(districts.size() - 1, -1, -1):
 		var district: Dictionary = districts[i]
 
@@ -315,7 +673,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_select_district(district)
 			return
 
-	# Если нажали за пределами округов — снимаем выделение.
 	_clear_selection()
 
 
@@ -349,7 +706,6 @@ func _select_district(district: Dictionary) -> void:
 
 	_clear_selected_lines()
 
-	# Создаём яркую рамку вокруг выбранного округа.
 	for polygon in district["polygons"]:
 		var points: PackedVector2Array = polygon["outer"]
 

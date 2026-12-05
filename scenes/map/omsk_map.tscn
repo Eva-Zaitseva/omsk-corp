@@ -17,11 +17,11 @@ corner_color = null
 [node name="RiverMap" type="Node2D" parent="." unique_id=1786264751]
 script = ExtResource("3_hmuwv")
 
-[node name="DistrictMap" type="Node2D" parent="." unique_id=960637820]
-script = ExtResource("3_x0p5q")
-
 [node name="RoadMap" type="Node2D" parent="." unique_id=392292654]
 script = ExtResource("4_wpf3x")
+
+[node name="DistrictMap" type="Node2D" parent="." unique_id=960637820]
+script = ExtResource("3_x0p5q")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1920141765]
 script = ExtResource("2_cam")

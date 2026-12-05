@@ -14,6 +14,20 @@ class_name RoadMap
 @export var primary_color: Color = Color("#7899A9")
 @export var secondary_color: Color = Color("#526D7B")
 
+@export_group("Traffic")
+
+@export_enum(
+	"Без пробок",
+	"Низкая",
+	"Средняя",
+	"Высокая"
+)
+var congestion_level: int = 0
+
+var congestion_low_color: Color = Color("#2D9B83")
+var congestion_medium_color: Color = Color("#D6A52C")
+var congestion_high_color: Color = Color("#D45B55")
+
 const DISTRICTS_PATH := "res://data/districts/omsk_districts.geojson"
 const ROADS_PATH := "res://data/roads/omsk_roads.geojson"
 
@@ -62,7 +76,18 @@ func load_roads() -> void:
 
 		var highway_type := str(properties.get("highway", ""))
 
-		if not ["trunk", "primary", "secondary"].has(highway_type):
+		var supported_types := [
+			"trunk",
+			"primary",
+			"secondary",
+			"tertiary",
+			"residential",
+			"unclassified",
+			"living_street",
+			"service"
+		]
+
+		if not supported_types.has(highway_type):
 			continue
 
 		var road_name := str(properties.get("name", ""))
@@ -93,6 +118,8 @@ func load_roads() -> void:
 				if _get_road_priority(highway_type) > _get_road_priority(existing["type"]):
 					unique_roads[line_key] = road_data
 
+
+
 	roads.clear()
 
 	for road in unique_roads.values():
@@ -104,6 +131,21 @@ func load_roads() -> void:
 	)
 
 	_create_road_lines()
+
+	var road_type_counts := {}
+
+	for road in roads:
+		var road_type: String = road["type"]
+
+		if not road_type_counts.has(road_type):
+			road_type_counts[road_type] = 0
+
+		road_type_counts[road_type] += 1
+
+	print("Распределение дорог по типам:")
+
+	for road_type in road_type_counts:
+		print(road_type, ": ", road_type_counts[road_type])
 
 	print("Загружено дорожных участков: ", roads.size())
 	print("Создано линий дорог: ", road_lines.size())
@@ -154,6 +196,13 @@ func update_road_colors() -> void:
 	queue_redraw()
 
 
+func set_congestion_level(level: int) -> void:
+	congestion_level = clampi(level, 0, 3)
+	update_road_colors()
+
+	print("Уровень загруженности дорог: ", congestion_level)
+
+
 func _make_line_key(points: PackedVector2Array) -> String:
 	var forward := ""
 	var backward := ""
@@ -176,12 +225,18 @@ func _make_line_key(points: PackedVector2Array) -> String:
 
 func _get_road_priority(highway_type: String) -> int:
 	match highway_type:
-		"secondary":
+		"service":
 			return 0
-		"primary":
+		"residential", "unclassified", "living_street":
 			return 1
-		"trunk":
+		"tertiary":
 			return 2
+		"secondary":
+			return 3
+		"primary":
+			return 4
+		"trunk":
+			return 5
 
 	return 0
 
@@ -189,25 +244,67 @@ func _get_road_priority(highway_type: String) -> int:
 func _get_road_width(highway_type: String) -> float:
 	match highway_type:
 		"trunk":
-			return trunk_width
+			return 3.2
 		"primary":
-			return primary_width
+			return 2.2
 		"secondary":
-			return secondary_width
+			return 1.3
+		"tertiary":
+			return 0.9
+		"residential", "unclassified", "living_street":
+			return 0.65
+		"service":
+			return 0.4
 
-	return 1.0
+	return 0.5
 
 
 func _get_road_color(highway_type: String) -> Color:
+	# Обычный режим без отображения пробок.
+	if congestion_level == 0:
+		match highway_type:
+			"trunk":
+				return trunk_color
+			"primary":
+				return primary_color
+			"secondary":
+				return secondary_color
+			"tertiary":
+				return secondary_color.darkened(0.1)
+			"residential", "unclassified", "living_street", "service":
+				return secondary_color.darkened(0.25)
+
+		return secondary_color
+
+	# Выбираем цвет по уровню загруженности.
+	var traffic_color: Color
+
+	match congestion_level:
+		1:
+			traffic_color = congestion_low_color
+		2:
+			traffic_color = congestion_medium_color
+		3:
+			traffic_color = congestion_high_color
+		_:
+			traffic_color = secondary_color
+
+	# Сохраняем визуальную иерархию дорог.
 	match highway_type:
 		"trunk":
-			return trunk_color
+			return traffic_color
 		"primary":
-			return primary_color
+			return traffic_color.darkened(0.07)
 		"secondary":
-			return secondary_color
+			return traffic_color.darkened(0.15)
+		"tertiary":
+			return traffic_color.darkened(0.23)
+		"residential", "unclassified", "living_street":
+			return traffic_color.darkened(0.30)
+		"service":
+			return traffic_color.darkened(0.38)
 
-	return secondary_color
+	return traffic_color.darkened(0.15)
 
 
 func _get_map_projection() -> Dictionary:

@@ -31,6 +31,8 @@ var lighting_label: Label
 var streetlights_label: Label
 var traffic_lights_label: Label
 
+var selected_district_name: String = ""
+
 const DAY_PALETTE := {
 	"background": Color("#E9EEF0"),
 	"grid": Color("#D5DFE3"),
@@ -52,10 +54,17 @@ const DAY_PALETTE := {
 		Color("#9FBCC8"),
 		Color("#B2CBD4")
 	],
+	
+	"lighting_low": Color(0.95, 0.83, 0.48, 0.25),
+	"lighting_medium": Color(0.95, 0.78, 0.30, 0.42),
+	"lighting_high": Color(0.98, 0.72, 0.12, 0.62),
 
 	"trunk": Color("#536E7B"),
 	"primary": Color("#748C97"),
-	"secondary": Color("#A0B0B7")
+	"secondary": Color("#A0B0B7"),
+	"traffic_low": Color("#2D9B83"),
+	"traffic_medium": Color("#D6A52C"),
+	"traffic_high": Color("#D45B55")
 }
 
 
@@ -80,10 +89,17 @@ const NIGHT_PALETTE := {
 		Color("#426477"),
 		Color("#345264")
 	],
+	
+	"lighting_low": Color(0.95, 0.75, 0.28, 0.25),
+	"lighting_medium": Color(0.98, 0.72, 0.20, 0.42),
+	"lighting_high": Color(1.0, 0.68, 0.10, 0.62),
 
 	"trunk": Color("#A5C5D2"),
 	"primary": Color("#7899A9"),
-	"secondary": Color("#526D7B")
+	"secondary": Color("#526D7B"),
+	"traffic_low": Color("#43C6A5"),
+	"traffic_medium": Color("#E7B84C"),
+	"traffic_high": Color("#F06A67")
 }
 
 
@@ -266,12 +282,30 @@ func _apply_districts(palette: Dictionary) -> void:
 	districts.border_color = palette["district_border"]
 	districts.border_width = palette["district_border_width"]
 	districts.selection_color = palette["district_selection"]
+	districts.set_lights_enabled(not is_day_mode())
 
 	var colors: Array = palette["district_fill"]
 
+	var lighting_colors := {
+		"low": palette["lighting_low"],
+		"medium": palette["lighting_medium"],
+		"high": palette["lighting_high"]
+	}
+
 	for i in range(districts.districts.size()):
 		var district: Dictionary = districts.districts[i]
-		district["color"] = colors[i % colors.size()]
+
+		var base_color: Color = colors[i % colors.size()]
+		district["base_color"] = base_color
+
+		var level := str(district.get("lighting_level", "unknown"))
+
+		if lighting_colors.has(level):
+			district["color"] = lighting_colors[level]
+		else:
+			district["color"] = base_color
+
+		districts.districts[i] = district
 
 	districts.update_district_colors()
 
@@ -284,6 +318,10 @@ func _apply_roads(palette: Dictionary) -> void:
 	roads.trunk_color = palette["trunk"]
 	roads.primary_color = palette["primary"]
 	roads.secondary_color = palette["secondary"]
+
+	roads.congestion_low_color = palette["traffic_low"]
+	roads.congestion_medium_color = palette["traffic_medium"]
+	roads.congestion_high_color = palette["traffic_high"]
 
 	roads.update_road_colors()
 
@@ -307,8 +345,8 @@ func _create_district_panel() -> void:
 
 	district_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	district_panel.offset_left = 24
-	district_panel.offset_top = -250
-	district_panel.offset_right = 340
+	district_panel.offset_top = -430
+	district_panel.offset_right = 370
 	district_panel.offset_bottom = -24
 
 	var panel_style := StyleBoxFlat.new()
@@ -357,16 +395,72 @@ func _create_district_panel() -> void:
 		"Освещённость: Нет данных"
 	)
 	content.add_child(lighting_label)
+	
+	var lighting_title := Label.new()
+	
+	lighting_title.text = "ИЗМЕНИТЬ УРОВЕНЬ ОСВЕЩЁННОСТИ"
+	lighting_title.add_theme_font_size_override("font_size", 11)
+	lighting_title.add_theme_color_override(
+		"font_color",
+		Color("#75B8D0")
+)
+	content.add_child(lighting_title)
+
+	var lighting_buttons := HBoxContainer.new()
+	lighting_buttons.add_theme_constant_override("separation", 6)
+	content.add_child(lighting_buttons)
+
+	var low_button := Button.new()
+	low_button.text = "НИЗКИЙ"
+	low_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	low_button.pressed.connect(_set_selected_lighting.bind("low"))
+	lighting_buttons.add_child(low_button)
+
+	var medium_button := Button.new()
+	medium_button.text = "СРЕДНИЙ"
+	medium_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	medium_button.pressed.connect(_set_selected_lighting.bind("medium"))
+	lighting_buttons.add_child(medium_button)
+
+	var high_button := Button.new()
+	high_button.text = "ВЫСОКИЙ"
+	high_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	high_button.pressed.connect(_set_selected_lighting.bind("high"))
+	lighting_buttons.add_child(high_button)
 
 	streetlights_label = _create_info_label(
-		"Фонари: Нет данных"
-	)
+			"Фонари: Нет данных"
+		)
 	content.add_child(streetlights_label)
 
 	traffic_lights_label = _create_info_label(
 		"Светофоры: Нет данных"
 	)
 	content.add_child(traffic_lights_label)
+
+	var action_separator := HSeparator.new()
+	content.add_child(action_separator)
+
+	# Сброс освещённости выбранного округа.
+	var reset_lighting_button := Button.new()
+	reset_lighting_button.text = "СБРОСИТЬ ОСВЕЩЁННОСТЬ"
+	reset_lighting_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	reset_lighting_button.pressed.connect(_reset_selected_lighting)
+	content.add_child(reset_lighting_button)
+
+	# Снятие выделения с округа.
+	var deselect_button := Button.new()
+	deselect_button.text = "СНЯТЬ ВЫДЕЛЕНИЕ"
+	deselect_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	deselect_button.pressed.connect(_clear_district_selection)
+	content.add_child(deselect_button)
+
+	# Полный сброс карты.
+	var reset_all_button := Button.new()
+	reset_all_button.text = "СБРОСИТЬ ВСЁ"
+	reset_all_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	reset_all_button.pressed.connect(_reset_all_districts)
+	content.add_child(reset_all_button)
 
 	district_panel.hide()
 
@@ -383,19 +477,110 @@ func _create_info_label(label_text: String) -> Label:
 
 
 func _on_district_selected(district_data: Dictionary) -> void:
-	var district_name := str(district_data.get("name", "Неизвестный округ"))
+	selected_district_name = str(
+		district_data.get("name", "Неизвестный округ")
+	)
 
-	district_name_label.text = district_name
+	district_name_label.text = selected_district_name
 
-	lighting_label.text = "Освещённость: Нет данных"
+	_update_selected_district_info()
+
 	streetlights_label.text = "Фонари: Нет данных"
 	traffic_lights_label.text = "Светофоры: Нет данных"
 
 	district_panel.show()
 
-	print("Выбран округ: ", district_name)
+	print("Выбран округ: ", selected_district_name)
 
 
 func _on_district_deselected() -> void:
+	selected_district_name = ""
 	district_panel.hide()
+
 	print("Округ не выбран")
+	
+func _set_selected_lighting(level: String) -> void:
+	if districts == null:
+		return
+
+	if selected_district_name.is_empty():
+		return
+
+	for i in range(districts.districts.size()):
+		var district: Dictionary = districts.districts[i]
+
+		if str(district.get("name", "")) == selected_district_name:
+			district["lighting_level"] = level
+			districts.districts[i] = district
+			break
+
+	apply_theme()
+	_update_selected_district_info()
+
+
+func _update_selected_district_info() -> void:
+	if districts == null:
+		return
+
+	for district in districts.districts:
+		if str(district.get("name", "")) == selected_district_name:
+			var level := str(district.get("lighting_level", "unknown"))
+
+			match level:
+				"low":
+					lighting_label.text = "Освещённость: Низкая"
+				"medium":
+					lighting_label.text = "Освещённость: Средняя"
+				"high":
+					lighting_label.text = "Освещённость: Высокая"
+				_:
+					lighting_label.text = "Освещённость: Нет данных"
+
+			return
+
+
+# Сброс освещённости только выбранного округа.
+func _reset_selected_lighting() -> void:
+	if districts == null or selected_district_name.is_empty():
+		return
+
+	for i in range(districts.districts.size()):
+		var district: Dictionary = districts.districts[i]
+
+		if str(district.get("name", "")) == selected_district_name:
+			district["lighting_level"] = "unknown"
+			districts.districts[i] = district
+			break
+
+	apply_theme()
+	_update_selected_district_info()
+
+	print("Освещённость округа сброшена")
+
+
+# Снятие выделения с выбранного округа.
+func _clear_district_selection() -> void:
+	if districts == null:
+		return
+
+	districts._clear_selection()
+
+
+# Полный сброс всех округов.
+func _reset_all_districts() -> void:
+	if districts == null:
+		return
+
+	for i in range(districts.districts.size()):
+		var district: Dictionary = districts.districts[i]
+
+		district["lighting_level"] = "unknown"
+		districts.districts[i] = district
+
+	# Возвращаем исходные цвета и отключаем фонари в дневном режиме.
+	apply_theme()
+
+	# Убираем выделение и закрываем панель.
+	districts._clear_selection()
+
+	print("Все округа возвращены в исходное состояние")
