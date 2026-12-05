@@ -31,7 +31,17 @@ var lighting_label: Label
 var streetlights_label: Label
 var traffic_lights_label: Label
 
+var traffic_panel: PanelContainer
+var traffic_status_label: Label
+var traffic_slider: HSlider
+
+var street_panel: PanelContainer
+var street_name_label: Label
+var street_status_label: Label
+var street_slider: HSlider
+
 var selected_district_name: String = ""
+var selected_street_name: String = ""
 
 const DAY_PALETTE := {
 	"background": Color("#E9EEF0"),
@@ -112,8 +122,14 @@ func _ready() -> void:
 		districts.district_deselected.connect(_on_district_deselected)
 	roads = get_node_or_null(roads_path) as RoadMap
 
+	if roads != null:
+		roads.street_selected.connect(_on_street_selected)
+		roads.street_deselected.connect(_on_street_deselected)
+
 	_create_theme_button()
 	_create_district_panel()
+	_create_traffic_panel()
+	_create_street_panel()
 	apply_theme()
 
 
@@ -327,9 +343,38 @@ func _apply_roads(palette: Dictionary) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	# Переключение темы клавишей T.
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_T:
 			toggle_theme()
+		return
+
+	if not event is InputEventMouseButton:
+		return
+
+	if event.button_index != MOUSE_BUTTON_LEFT or not event.pressed:
+		return
+
+	# Не обрабатываем нажатия на элементы интерфейса.
+	if get_viewport().gui_get_hovered_control() != null:
+		return
+
+	var mouse_position := get_global_mouse_position()
+
+	# Сначала проверяем улицу.
+	if roads != null and roads.select_street_at(mouse_position):
+		if districts != null:
+			districts._clear_selection()
+
+		get_viewport().set_input_as_handled()
+		return
+
+	# Если улица не найдена, проверяем округ.
+	if districts != null:
+		districts.select_district_at(mouse_position)
+
+	get_viewport().set_input_as_handled()
+
 
 func _create_district_panel() -> void:
 	var canvas := get_node_or_null("DistrictInfoUI") as CanvasLayer
@@ -584,3 +629,316 @@ func _reset_all_districts() -> void:
 	districts._clear_selection()
 
 	print("Все округа возвращены в исходное состояние")
+
+
+func _create_traffic_panel() -> void:
+	var canvas := get_node_or_null("DistrictInfoUI") as CanvasLayer
+
+	if canvas == null:
+		canvas = CanvasLayer.new()
+		canvas.name = "DistrictInfoUI"
+		canvas.layer = 10
+		add_child(canvas)
+
+	traffic_panel = PanelContainer.new()
+	traffic_panel.name = "TrafficControlPanel"
+
+	traffic_panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	traffic_panel.offset_left = -330
+	traffic_panel.offset_top = -170
+	traffic_panel.offset_right = -24
+	traffic_panel.offset_bottom = -24
+
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("#152630")
+	panel_style.border_color = Color("#52788A")
+	panel_style.set_border_width_all(1)
+	panel_style.set_corner_radius_all(8)
+	panel_style.content_margin_left = 14
+	panel_style.content_margin_right = 14
+	panel_style.content_margin_top = 12
+	panel_style.content_margin_bottom = 12
+
+	traffic_panel.add_theme_stylebox_override("panel", panel_style)
+	canvas.add_child(traffic_panel)
+
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 8)
+	traffic_panel.add_child(content)
+
+	var header := Label.new()
+	header.text = "ОБЩАЯ ЗАГРУЖЕННОСТЬ ДОРОГ"
+	header.add_theme_font_size_override("font_size", 11)
+	header.add_theme_color_override(
+		"font_color",
+		Color("#75B8D0")
+	)
+	content.add_child(header)
+
+	traffic_status_label = Label.new()
+	traffic_status_label.add_theme_font_size_override("font_size", 14)
+	traffic_status_label.add_theme_color_override(
+		"font_color",
+		Color("#E5F0F4")
+	)
+	content.add_child(traffic_status_label)
+
+	var slider_container := HBoxContainer.new()
+	slider_container.add_theme_constant_override("separation", 8)
+	content.add_child(slider_container)
+
+	var min_label := Label.new()
+	min_label.text = "0"
+	min_label.add_theme_color_override(
+		"font_color",
+		Color("#B7C9D2")
+	)
+	slider_container.add_child(min_label)
+
+	traffic_slider = HSlider.new()
+	traffic_slider.min_value = 0
+	traffic_slider.max_value = 10
+	traffic_slider.step = 1
+	traffic_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	traffic_slider.focus_mode = Control.FOCUS_NONE
+	traffic_slider.value_changed.connect(_set_congestion_level)
+	slider_container.add_child(traffic_slider)
+
+	var max_label := Label.new()
+	max_label.text = "10"
+	max_label.add_theme_color_override(
+		"font_color",
+		Color("#B7C9D2")
+	)
+	slider_container.add_child(max_label)
+
+	_update_traffic_panel()
+
+
+func _set_congestion_level(value: float) -> void:
+	if roads == null:
+		push_warning("MapThemeController: RoadMap не найден")
+		return
+
+	var level := roundi(value)
+	roads.set_congestion_level(level)
+	_update_traffic_panel()
+
+
+func _get_congestion_description(level: int) -> String:
+	match level:
+		0:
+			return "Без пробок"
+		1, 2, 3:
+			return "Низкая"
+		4, 5, 6:
+			return "Средняя"
+		7, 8:
+			return "Высокая"
+		9, 10:
+			return "Критическая"
+
+	return "Нет данных"
+
+
+func _update_traffic_panel() -> void:
+	if roads == null or traffic_status_label == null:
+		return
+
+	var level := roads.congestion_level
+
+	traffic_status_label.text = (
+		"Загруженность: %d/10 · %s"
+		% [level, _get_congestion_description(level)]
+	)
+
+	if traffic_slider != null:
+		traffic_slider.set_value_no_signal(level)
+
+
+func _create_street_panel() -> void:
+	var canvas := get_node_or_null("DistrictInfoUI") as CanvasLayer
+
+	if canvas == null:
+		canvas = CanvasLayer.new()
+		canvas.name = "DistrictInfoUI"
+		canvas.layer = 10
+		add_child(canvas)
+
+	street_panel = PanelContainer.new()
+	street_panel.name = "StreetControlPanel"
+
+	street_panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	street_panel.offset_left = -330
+	street_panel.offset_top = -445
+	street_panel.offset_right = -24
+	street_panel.offset_bottom = -185
+
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("#152630")
+	panel_style.border_color = Color("#52788A")
+	panel_style.set_border_width_all(1)
+	panel_style.set_corner_radius_all(8)
+	panel_style.content_margin_left = 14
+	panel_style.content_margin_right = 14
+	panel_style.content_margin_top = 12
+	panel_style.content_margin_bottom = 12
+
+	street_panel.add_theme_stylebox_override("panel", panel_style)
+	canvas.add_child(street_panel)
+
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 8)
+	street_panel.add_child(content)
+
+	var header := Label.new()
+	header.text = "УПРАВЛЕНИЕ УЛИЦЕЙ"
+	header.add_theme_font_size_override("font_size", 11)
+	header.add_theme_color_override(
+		"font_color",
+		Color("#75B8D0")
+	)
+	content.add_child(header)
+
+	street_name_label = Label.new()
+	street_name_label.text = "Улица не выбрана"
+	street_name_label.add_theme_font_size_override("font_size", 17)
+	street_name_label.add_theme_color_override(
+		"font_color",
+		Color("#E5F0F4")
+	)
+	street_name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(street_name_label)
+
+	street_status_label = _create_info_label(
+		"Загруженность: Нет данных"
+	)
+	content.add_child(street_status_label)
+
+	var separator := HSeparator.new()
+	content.add_child(separator)
+
+	var slider_title := Label.new()
+	slider_title.text = "УРОВЕНЬ ЗАГРУЖЕННОСТИ"
+	slider_title.add_theme_font_size_override("font_size", 10)
+	slider_title.add_theme_color_override(
+		"font_color",
+		Color("#75B8D0")
+	)
+	content.add_child(slider_title)
+
+	var slider_container := HBoxContainer.new()
+	slider_container.add_theme_constant_override("separation", 8)
+	content.add_child(slider_container)
+
+	var min_label := Label.new()
+	min_label.text = "0"
+	min_label.add_theme_color_override(
+		"font_color",
+		Color("#B7C9D2")
+	)
+	slider_container.add_child(min_label)
+
+	street_slider = HSlider.new()
+	street_slider.min_value = 0
+	street_slider.max_value = 10
+	street_slider.step = 1
+	street_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	street_slider.focus_mode = Control.FOCUS_NONE
+	street_slider.value_changed.connect(
+		_set_selected_street_congestion
+	)
+	slider_container.add_child(street_slider)
+
+	var max_label := Label.new()
+	max_label.text = "10"
+	max_label.add_theme_color_override(
+		"font_color",
+		Color("#B7C9D2")
+	)
+	slider_container.add_child(max_label)
+
+	var reset_button := Button.new()
+	reset_button.text = "СБРОСИТЬ ИНДИВИДУАЛЬНУЮ НАСТРОЙКУ"
+	reset_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	reset_button.pressed.connect(_reset_selected_street_congestion)
+	content.add_child(reset_button)
+
+	var deselect_button := Button.new()
+	deselect_button.text = "СНЯТЬ ВЫДЕЛЕНИЕ"
+	deselect_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	deselect_button.pressed.connect(_clear_street_selection)
+	content.add_child(deselect_button)
+
+	street_panel.hide()
+
+
+func _on_street_selected(street_name: String, level: int) -> void:
+	selected_street_name = street_name
+
+	_update_street_panel(level)
+	street_panel.show()
+
+	print("Панель улицы открыта: ", street_name)
+
+
+func _on_street_deselected() -> void:
+	selected_street_name = ""
+
+	if street_panel != null:
+		street_panel.hide()
+
+
+func _update_street_panel(level: int) -> void:
+	if roads == null or street_name_label == null:
+		return
+
+	street_name_label.text = selected_street_name
+
+	var is_individual := roads.street_congestion.has(
+		selected_street_name
+	)
+
+	var source_text := "Индивидуальная" if is_individual else "Общая"
+
+	street_status_label.text = (
+		"Загруженность: %d/10 · %s · %s"
+		% [
+			level,
+			_get_congestion_description(level),
+			source_text
+		]
+	)
+
+	if street_slider != null:
+		street_slider.set_value_no_signal(level)
+
+
+func _set_selected_street_congestion(value: float) -> void:
+	if roads == null or selected_street_name.is_empty():
+		return
+
+	var level := roundi(value)
+
+	roads.set_street_congestion_level(
+		selected_street_name,
+		level
+	)
+
+	_update_street_panel(level)
+
+
+func _reset_selected_street_congestion() -> void:
+	if roads == null or selected_street_name.is_empty():
+		return
+
+	roads.reset_street_congestion(selected_street_name)
+
+	_update_street_panel(roads.congestion_level)
+
+
+func _clear_street_selection() -> void:
+	if roads == null:
+		return
+
+	roads._clear_street_selection()

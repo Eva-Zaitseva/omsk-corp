@@ -654,26 +654,18 @@ func _draw() -> void:
 
 
 # Обработка нажатия мышью.
-func _unhandled_input(event: InputEvent) -> void:
-	if not event is InputEventMouseButton:
-		return
-
-	if event.button_index != MOUSE_BUTTON_LEFT:
-		return
-
-	if not event.pressed:
-		return
-
-	var mouse_position := to_local(get_global_mouse_position())
+func select_district_at(global_position: Vector2) -> bool:
+	var mouse_position := to_local(global_position)
 
 	for i in range(districts.size() - 1, -1, -1):
 		var district: Dictionary = districts[i]
 
 		if _is_point_in_district(mouse_position, district):
 			_select_district(district)
-			return
+			return true
 
 	_clear_selection()
+	return false
 
 
 # Проверка, находится ли точка внутри округа.
