@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b7xi8iixr4oup"]
+
+[ext_resource type="Script" uid="uid://b8vfcpydgxpq6" path="res://scripts/map/map_background.gd" id="1_bg"]
+[ext_resource type="Script" uid="uid://dj3x1sgu63apy" path="res://scripts/map/map_camera.gd" id="2_cam"]
+
+[node name="OmskMap" type="Node2D" unique_id=263615989]
+
+[node name="MapBackground" type="Node2D" parent="." unique_id=646162732]
+script = ExtResource("1_bg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1920141765]
+script = ExtResource("2_cam")

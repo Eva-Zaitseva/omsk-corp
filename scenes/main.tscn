@@ -1,3 +1,7 @@
 [gd_scene format=3 uid="uid://c5kxn3hvvvusx"]
 
-[node name="main" type="Node2D" unique_id=1535598084]
+[ext_resource type="PackedScene" uid="uid://b7xi8iixr4oup" path="res://scenes/map/omsk_map.tscn" id="1_map"]
+
+[node name="main" type="Node" unique_id=735711974]
+
+[node name="OmskMap" parent="." unique_id=601193660 instance=ExtResource("1_map")]
