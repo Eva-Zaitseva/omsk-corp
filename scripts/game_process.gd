@@ -87,6 +87,7 @@ func update() -> void:
 			# process_diff вызывается один раз: он меняет внутреннее
 			# состояние объекта, повторный вызов удваивал эффект.
 			apply_diff(obj.process_diff(lua))
+
 	if energy_consumption > energy_generation:
 		illumination = 0
 		

@@ -12,6 +12,7 @@
 [ext_resource type="Theme" uid="uid://bocs0theme0mk" path="res://resources/theme/ocs_theme.tres" id="9_theme"]
 [ext_resource type="CodeHighlighter" path="res://resources/theme/lua_highlighter.tres" id="10_lua"]
 [ext_resource type="Script" uid="uid://bic1tkkv56ain" path="res://scripts/ui/help_overlay.gd" id="11_help"]
+[ext_resource type="Script" path="res://scripts/map/map_viewport.gd" id="12_viewport"]
 
 [sub_resource type="Resource" id="Resource_sugp2"]
 script = ExtResource("2_0wfyh")
@@ -126,10 +127,7 @@ grow_horizontal = 2
 grow_vertical = 2
 syntax_highlighter = ExtResource("10_lua")
 gutters_draw_line_numbers = true
-gutters_zero_pad_line_numbers = false
-gutters_line_numbers_min_digits = 3
 indent_use_spaces = true
-indent_size = 4
 indent_automatic = true
 auto_brace_completion_enabled = true
 
@@ -320,11 +318,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 stretch = true
+script = ExtResource("12_viewport")
 
 [node name="SubViewport" type="SubViewport" parent="Map/MapViewportContainer" unique_id=1148290045]
-handle_input_locally = true
+handle_input_locally = false
 size = Vector2i(1146, 768)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="OmskMap" parent="Map/MapViewportContainer/SubViewport" unique_id=601193660 instance=ExtResource("8_map")]
 
