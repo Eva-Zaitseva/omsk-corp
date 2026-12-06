@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="StreetLamp" format=3 uid="uid://d3m65j10vcmk6"]
+
+[ext_resource type="Script" uid="uid://davvb1bfl0ppt" path="res://scripts/objects/street_lamp.gd" id="1_h36sf"]
+
+[resource]
+script = ExtResource("1_h36sf")
+count = 100
+power = 20
+metadata/_custom_type_script = "uid://davvb1bfl0ppt"

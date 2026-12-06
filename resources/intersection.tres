@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Intersection" format=3 uid="uid://cb5a7wa6ad6n"]
+
+[ext_resource type="Script" uid="uid://cttw3rcwwd31w" path="res://scripts/objects/intersection.gd" id="1_5vpki"]
+
+[resource]
+script = ExtResource("1_5vpki")
+metadata/_custom_type_script = "uid://cttw3rcwwd31w"
