@@ -61,4 +61,4 @@ func _back() -> void:
 
 
 func _on_code_edit_text_changed() -> void:
-	GameProcess.scripts[object.get_class()] = code_edit.text
+	GameProcess.scripts[object.name()] = code_edit.text

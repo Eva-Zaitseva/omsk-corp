@@ -13,18 +13,18 @@ const ENV_PREFIX: String = "ENV_"
 var os_globals: Dictionary = {}
 
 func set_os_globals() -> void:	
+	os_globals["lol"] = func(...args): print("smoke")
 	for method in get_script().get_script_method_list():
 		var method_name: String = method["name"]
 		
 		if method_name.begins_with(API_PREFIX):
-			os_globals[method_name.replace(API_PREFIX, "")] = Callable(self, method_name)
+			os_globals[method_name.replace(API_PREFIX, "")] = func(...args): print(method_name)
 	
 	for property in get_script().get_script_property_list():
 		var property_name: String = property["name"]
 		
 		if property_name.begins_with(ENV_PREFIX):
 			os_globals[property_name.replace(ENV_PREFIX, "")] = get(property_name)
-	
 func get_help() -> String:
 	var text: PackedStringArray = get_script().source_code.split("\n")
 	
@@ -51,7 +51,7 @@ func prepare_lua(lua: LuaState) -> void:
 	set_os_globals()
 	for key in os_globals.keys():
 		lua.globals[key] = os_globals[key]
-		
+	
 	lua.globals["help"] = func(): lua.globals["print"].call(get_help())
 	lua.globals["hour"] = GameProcess.hour
 	
