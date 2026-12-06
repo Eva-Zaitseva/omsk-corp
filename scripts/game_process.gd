@@ -75,21 +75,18 @@ func update() -> void:
 	energy_generation = 5_000
 
 	for obj in objects:
-		var bef = traffic_jam
 		for i in range(obj.count):
 			obj.prepare()
-			
-			
+
 			var lua = get_lua_state()
 			var player_code: String = scripts.get(obj.name(), "")
 			obj.prepare_lua(lua)
+
 			var result = lua.do_string(player_code)
-			
-			obj.process_diff(lua)
-				
+
+			# process_diff вызывается один раз: он меняет внутреннее
+			# состояние объекта, повторный вызов удваивал эффект.
 			apply_diff(obj.process_diff(lua))
-		print(traffic_jam - bef, " : ", obj.name())
-		
 	if energy_consumption > energy_generation:
 		illumination = 0
 		
