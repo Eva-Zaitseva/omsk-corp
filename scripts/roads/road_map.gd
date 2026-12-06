@@ -97,17 +97,35 @@ func _find_nearest_street(position: Vector2) -> String:
 func _select_street(street_name: String) -> void:
 	selected_street_name = street_name
 
-	var level := congestion_level
-
-	if street_congestion.has(street_name):
-		level = int(street_congestion[street_name])
+	var level := _get_street_congestion_level(street_name)
 
 	_highlight_street(street_name)
 
 	print("Выбрана улица: ", street_name)
-	print("Уровень загруженности: ", level)
+	print("Средняя загруженность: ", level, "/10")
 
 	street_selected.emit(street_name, level)
+
+
+func _get_street_congestion_level(street_name: String) -> int:
+	# Индивидуальная настройка всегда имеет приоритет.
+	if street_congestion.has(street_name):
+		return int(street_congestion[street_name])
+
+	var total_level := 0
+	var segment_count := 0
+
+	for road in roads:
+		if str(road.get("name", "")).strip_edges() != street_name:
+			continue
+
+		total_level += int(road.get("traffic_level", congestion_level))
+		segment_count += 1
+
+	if segment_count == 0:
+		return congestion_level
+
+	return roundi(float(total_level) / float(segment_count))
 
 
 func _clear_street_selection() -> void:
@@ -208,7 +226,10 @@ func reset_street_congestion(street_name: String) -> void:
 	update_road_colors()
 
 	if selected_street_name == street_name:
-		street_selected.emit(street_name, congestion_level)
+		street_selected.emit(
+			street_name,
+			_get_street_congestion_level(street_name)
+		)
 
 	print("Сброшена загруженность улицы: ", street_name)
 
@@ -335,11 +356,18 @@ func _clear_road_lines() -> void:
 
 
 func _create_road_lines() -> void:
+	# Сначала генерируем загруженность всех участков.
+	_generate_traffic_distribution()
+
 	for i in range(roads.size()):
 		var road: Dictionary = roads[i]
 
 		var points: PackedVector2Array = road["points"]
 		var road_type: String = road["type"]
+		var road_name: String = str(road.get("name", ""))
+		var traffic_level: int = int(
+			road.get("traffic_level", congestion_level)
+		)
 
 		var road_line := Line2D.new()
 
@@ -348,7 +376,8 @@ func _create_road_lines() -> void:
 		road_line.width = _get_road_width(road_type)
 		road_line.default_color = _get_road_color(
 			road_type,
-			str(road.get("name", ""))
+			road_name,
+			traffic_level
 		)
 
 		road_line.joint_mode = Line2D.LINE_JOINT_ROUND
@@ -359,33 +388,197 @@ func _create_road_lines() -> void:
 		road_line.z_index = _get_road_priority(road_type)
 
 		road_line.set_meta("road_type", road_type)
-		road_line.set_meta("road_name", str(road.get("name", "")))
+		road_line.set_meta("road_name", road_name)
+		road_line.set_meta("traffic_level", traffic_level)
 
 		add_child(road_line)
 		road_lines.append(road_line)
 
 
 func update_road_colors() -> void:
-	for line in road_lines:
+	for i in range(road_lines.size()):
+		var line := road_lines[i]
+
 		if not is_instance_valid(line):
 			continue
 
-		var road_type: String = line.get_meta("road_type", "secondary")
-		var road_name: String = line.get_meta("road_name", "")
+		if i >= roads.size():
+			continue
+
+		var road: Dictionary = roads[i]
+
+		var road_type := str(road.get("type", "secondary"))
+		var road_name := str(road.get("name", ""))
+		var traffic_level := int(
+			road.get("traffic_level", congestion_level)
+		)
 
 		line.default_color = _get_road_color(
 			road_type,
-			road_name
+			road_name,
+			traffic_level
 		)
+
+		line.set_meta("traffic_level", traffic_level)
 
 	queue_redraw()
 
 
+func _draw() -> void:
+	for i in range(roads.size()):
+		var road: Dictionary = roads[i]
+		var traffic_level := int(road.get("traffic_level", 0))
+
+		if traffic_level < 6:
+			continue
+
+		var points: PackedVector2Array = road["points"]
+		if points.size() < 2:
+			continue
+
+		var road_type := str(road.get("type", "secondary"))
+		var road_name := str(road.get("name", ""))
+
+		var glow_color := _get_road_color(
+			road_type,
+			road_name,
+			traffic_level
+		)
+
+		if traffic_level <= 7:
+			glow_color.a = 0.07
+		elif traffic_level <= 9:
+			glow_color.a = 0.12
+		else:
+			glow_color.a = 0.18
+
+		var glow_width := _get_road_width(road_type) + 2.0
+
+		draw_polyline(
+			points,
+			glow_color,
+			glow_width,
+			true
+		)
+
+
 func set_congestion_level(level: int) -> void:
 	congestion_level = clampi(level, 0, 10)
+
+	_generate_traffic_distribution()
 	update_road_colors()
 
-	print("Уровень загруженности дорог: ", congestion_level)
+	print(
+		"Общая загруженность города: ",
+		congestion_level,
+		"/10"
+	)
+
+	# Обновляем информацию в панели, если улица выбрана.
+	if not selected_street_name.is_empty():
+		street_selected.emit(
+			selected_street_name,
+			_get_street_congestion_level(selected_street_name)
+		)
+
+
+func _generate_traffic_distribution() -> void:
+	for i in range(roads.size()):
+		var road: Dictionary = roads[i]
+		var road_type := str(road.get("type", "residential"))
+		var points: PackedVector2Array = road["points"]
+
+		var traffic_level := 0
+
+		if congestion_level > 0 and not points.is_empty():
+			var center := Vector2.ZERO
+			for point in points:
+				center += point
+			center /= float(points.size())
+
+			var noise := _get_spatial_traffic_noise(center)
+
+			var rng := RandomNumberGenerator.new()
+			rng.seed = hash(
+				_make_line_key(points) + "|" + str(congestion_level)
+			)
+			var local_variation := rng.randf_range(-0.5, 0.8)
+
+			var road_bias := 0.0
+			match road_type:
+				"trunk":
+					road_bias = 1.5
+				"primary":
+					road_bias = 1.0
+				"secondary":
+					road_bias = 0.5
+				"tertiary":
+					road_bias = 0.0
+				"residential", "unclassified", "living_street":
+					road_bias = -0.5
+				"service":
+					road_bias = -0.8
+
+			var base_level := float(congestion_level)
+
+			# При высоком уровне общего трафика сохраняем
+			# заметные локальные различия.
+			var spatial_effect := noise * lerpf(
+				1.8,
+				2.8,
+				base_level / 10.0
+			)
+
+			var generated_level := (
+				base_level
+				+ spatial_effect
+				+ local_variation
+				+ road_bias
+			)
+
+			traffic_level = clampi(
+				roundi(generated_level),
+				0,
+				10
+			)
+
+		road["traffic_level"] = traffic_level
+		roads[i] = road
+
+
+func _get_spatial_traffic_noise(position: Vector2) -> float:
+	const CELL_SIZE := 220.0
+
+	var grid_x := position.x / CELL_SIZE
+	var grid_y := position.y / CELL_SIZE
+
+	var x0 := floori(grid_x)
+	var y0 := floori(grid_y)
+
+	var x1 := x0 + 1
+	var y1 := y0 + 1
+
+	var tx := grid_x - float(x0)
+	var ty := grid_y - float(y0)
+
+	tx = tx * tx * (3.0 - 2.0 * tx)
+	ty = ty * ty * (3.0 - 2.0 * ty)
+
+	var top_left := _get_traffic_noise_point(x0, y0)
+	var top_right := _get_traffic_noise_point(x1, y0)
+	var bottom_left := _get_traffic_noise_point(x0, y1)
+	var bottom_right := _get_traffic_noise_point(x1, y1)
+
+	var top := lerpf(top_left, top_right, tx)
+	var bottom := lerpf(bottom_left, bottom_right, tx)
+
+	return lerpf(top, bottom, ty)
+
+
+func _get_traffic_noise_point(x: int, y: int) -> float:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(str(x) + "_" + str(y) + "_OMSK_TRAFFIC")
+	return rng.randf_range(-1.0, 1.0)
 
 
 func _make_line_key(points: PackedVector2Array) -> String:
@@ -446,17 +639,22 @@ func _get_road_width(highway_type: String) -> float:
 
 func _get_road_color(
 	highway_type: String,
-	road_name: String = ""
+	road_name: String = "",
+	generated_level: int = -1
 ) -> Color:
-	# По умолчанию используется общий уровень пробок.
 	var effective_level := congestion_level
 
-	# Если для улицы задан индивидуальный уровень,
-	# он имеет приоритет над общим.
+	# Сначала проверяем индивидуальную настройку улицы.
 	if not road_name.is_empty() and street_congestion.has(road_name):
 		effective_level = int(street_congestion[road_name])
 
-	# Обычный режим без отображения пробок.
+	# Если индивидуальной настройки нет, берём уровень участка.
+	elif generated_level >= 0:
+		effective_level = generated_level
+
+	effective_level = clampi(effective_level, 0, 10)
+
+	# Нулевой уровень — обычная палитра дорог.
 	if effective_level == 0:
 		match highway_type:
 			"trunk":
@@ -472,14 +670,12 @@ func _get_road_color(
 
 		return secondary_color
 
-	# Цвет плавно меняется от зелёного к жёлтому,
-	# затем к оранжевому и красному.
 	var traffic_color: Color
 
 	if effective_level <= 3:
 		traffic_color = congestion_low_color.lerp(
 			congestion_medium_color,
-			float(effective_level - 1) / 4.0
+			float(effective_level - 1) / 2.0
 		)
 	elif effective_level <= 6:
 		traffic_color = congestion_medium_color.lerp(
@@ -492,7 +688,7 @@ func _get_road_color(
 			float(effective_level - 6) / 4.0
 		)
 
-	# Сохраняем визуальную иерархию дорог.
+	# Небольшая визуальная разница между типами дорог.
 	match highway_type:
 		"trunk":
 			return traffic_color

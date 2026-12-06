@@ -1,0 +1,7538 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-05T22:20:05Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "node/177994354",
+      "properties": {
+        "@id": "node/177994354",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.231164,
+          54.9907263
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/178180439",
+      "properties": {
+        "@id": "node/178180439",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2923411,
+          54.9803065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/178263728",
+      "properties": {
+        "@id": "node/178263728",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3133123,
+          54.9851691
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/210295700",
+      "properties": {
+        "@id": "node/210295700",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3891417,
+          54.9732835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/210295706",
+      "properties": {
+        "@id": "node/210295706",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4114844,
+          54.9746921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/210295707",
+      "properties": {
+        "@id": "node/210295707",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25",
+        "junction:radius": "17"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4124539,
+          54.9747287
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/210297067",
+      "properties": {
+        "@id": "node/210297067",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.38917,
+          54.9731443
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/210297070",
+      "properties": {
+        "@id": "node/210297070",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.411525,
+          54.9745061
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/210301793",
+      "properties": {
+        "@id": "node/210301793",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "30",
+        "junction:radius": "25"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3802918,
+          54.9816885
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/210301795",
+      "properties": {
+        "@id": "node/210301795",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "30",
+        "junction:radius": "20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3801917,
+          54.9826869
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/210307188",
+      "properties": {
+        "@id": "node/210307188",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3872379,
+          54.9821012
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/210307192",
+      "properties": {
+        "@id": "node/210307192",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4100247,
+          54.9834367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241543349",
+      "properties": {
+        "@id": "node/241543349",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3377666,
+          54.9414532
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241544010",
+      "properties": {
+        "@id": "node/241544010",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3433399,
+          54.9429635
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241544783",
+      "properties": {
+        "@id": "node/241544783",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3329718,
+          54.9325541
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241546091",
+      "properties": {
+        "@id": "node/241546091",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.320848,
+          54.9276881
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241555698",
+      "properties": {
+        "@id": "node/241555698",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3196127,
+          54.9402117
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241557947",
+      "properties": {
+        "@id": "node/241557947",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3317769,
+          54.9313369
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241558943",
+      "properties": {
+        "@id": "node/241558943",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3158301,
+          54.9158918
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241573956",
+      "properties": {
+        "@id": "node/241573956",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2797462,
+          55.00097
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241585506",
+      "properties": {
+        "@id": "node/241585506",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3720416,
+          54.991074
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241592515",
+      "properties": {
+        "@id": "node/241592515",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3742965,
+          55.0089517
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241592519",
+      "properties": {
+        "@id": "node/241592519",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3724488,
+          54.9944782
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241862913",
+      "properties": {
+        "@id": "node/241862913",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3649929,
+          55.0241573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241863220",
+      "properties": {
+        "@id": "node/241863220",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3490762,
+          55.0263501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241863299",
+      "properties": {
+        "@id": "node/241863299",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3844635,
+          54.9838121
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241863601",
+      "properties": {
+        "@id": "node/241863601",
+        "highway": "traffic_signals",
+        "junction:radius": "12",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3867814,
+          54.9842161
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/241863604",
+      "properties": {
+        "@id": "node/241863604",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4096967,
+          54.9855444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/242921337",
+      "properties": {
+        "@id": "node/242921337",
+        "highway": "traffic_signals",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3767023,
+          54.9939651
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/242921340",
+      "properties": {
+        "@id": "node/242921340",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3647849,
+          54.9947201
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/242921666",
+      "properties": {
+        "@id": "node/242921666",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3851997,
+          54.9819809
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/242921667",
+      "properties": {
+        "@id": "node/242921667",
+        "highway": "traffic_signals",
+        "junction:radius": "10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3874879,
+          54.9708101
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/242921668",
+      "properties": {
+        "@id": "node/242921668",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25",
+        "junction:radius": "20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3885603,
+          54.9635427
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/242921676",
+      "properties": {
+        "@id": "node/242921676",
+        "button_operated": "no",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.385867,
+          54.9622515
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/242922904",
+      "properties": {
+        "@id": "node/242922904",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4814879,
+          54.9856825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/242922928",
+      "properties": {
+        "@id": "node/242922928",
+        "highway": "traffic_signals",
+        "junction": "controlled",
+        "junction:cluster:radius": "30",
+        "junction:radius": "28",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4452059,
+          54.969068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/242922947",
+      "properties": {
+        "@id": "node/242922947",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "30",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.413956,
+          54.9662949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/242924165",
+      "properties": {
+        "@id": "node/242924165",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4769589,
+          54.9914323
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/247148007",
+      "properties": {
+        "@id": "node/247148007",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3330502,
+          54.9486652
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/259826161",
+      "properties": {
+        "@id": "node/259826161",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2899623,
+          54.9954456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/288473104",
+      "properties": {
+        "@id": "node/288473104",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.417466,
+          55.0238327
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/305553616",
+      "properties": {
+        "@id": "node/305553616",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4332204,
+          54.8957622
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/305553632",
+      "properties": {
+        "@id": "node/305553632",
+        "highway": "traffic_signals",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3041615,
+          54.973801
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/312978481",
+      "properties": {
+        "@id": "node/312978481",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3731926,
+          55.0002427
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/312978501",
+      "properties": {
+        "@id": "node/312978501",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3792845,
+          54.9991676
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/312978701",
+      "properties": {
+        "@id": "node/312978701",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3918907,
+          55.0069129
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/312978895",
+      "properties": {
+        "@id": "node/312978895",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4015544,
+          55.0041636
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/312978897",
+      "properties": {
+        "@id": "node/312978897",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4046534,
+          55.001458
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/312979212",
+      "properties": {
+        "@id": "node/312979212",
+        "highway": "traffic_signals",
+        "lit": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4091615,
+          55.007004
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/312981395",
+      "properties": {
+        "@id": "node/312981395",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2691713,
+          54.9917859
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/312981608",
+      "properties": {
+        "@id": "node/312981608",
+        "crossing:island": "no",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2418906,
+          54.995022
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/312981618",
+      "properties": {
+        "@id": "node/312981618",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2088729,
+          54.9984072
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/345585666",
+      "properties": {
+        "@id": "node/345585666",
+        "highway": "traffic_signals",
+        "traffic_signals:sound": "no",
+        "traffic_signals:vibration": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3019924,
+          54.9867545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/345586228",
+      "properties": {
+        "@id": "node/345586228",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2875638,
+          54.9938768
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/345587340",
+      "properties": {
+        "@id": "node/345587340",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2772424,
+          54.998881
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/345589652",
+      "properties": {
+        "@id": "node/345589652",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2996894,
+          54.9767214
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/345658084",
+      "properties": {
+        "@id": "node/345658084",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:radius": "9"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3648138,
+          54.9959163
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/345683335",
+      "properties": {
+        "@id": "node/345683335",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3601221,
+          54.9939578
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/345683351",
+      "properties": {
+        "@id": "node/345683351",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3647852,
+          54.9948656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/345683400",
+      "properties": {
+        "@id": "node/345683400",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3596399,
+          54.9943502
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/345733192",
+      "properties": {
+        "@id": "node/345733192",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3241072,
+          54.9808057
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/353837274",
+      "properties": {
+        "@id": "node/353837274",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3718553,
+          54.9426021
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/353837292",
+      "properties": {
+        "@id": "node/353837292",
+        "highway": "traffic_signals",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3793911,
+          54.9617768
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/353837303",
+      "properties": {
+        "@id": "node/353837303",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "18",
+        "junction:radius": "13"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3765196,
+          54.97205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/353860807",
+      "properties": {
+        "@id": "node/353860807",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.382256,
+          54.9384966
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/353860812",
+      "properties": {
+        "@id": "node/353860812",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3805257,
+          54.9347488
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/353860855",
+      "properties": {
+        "@id": "node/353860855",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3665258,
+          54.9206865
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410043187",
+      "properties": {
+        "@id": "node/410043187",
+        "highway": "traffic_signals",
+        "junction:shape": "rectangle",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3789698,
+          54.9722673
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410043344",
+      "properties": {
+        "@id": "node/410043344",
+        "highway": "traffic_signals",
+        "junction:radius": "14"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4119528,
+          54.9723196
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410043788",
+      "properties": {
+        "@id": "node/410043788",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3969718,
+          54.9848872
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410173926",
+      "properties": {
+        "@id": "node/410173926",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2892036,
+          55.0067665
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410174023",
+      "properties": {
+        "@id": "node/410174023",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2975681,
+          55.0124192
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410177783",
+      "properties": {
+        "@id": "node/410177783",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3317981,
+          55.0126113
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410177804",
+      "properties": {
+        "@id": "node/410177804",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3369053,
+          55.0291174
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410178032",
+      "properties": {
+        "@id": "node/410178032",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.339135,
+          55.0173273
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410178881",
+      "properties": {
+        "@id": "node/410178881",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.357152,
+          55.0016001
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410181340",
+      "properties": {
+        "@id": "node/410181340",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3456849,
+          55.0060653
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410183444",
+      "properties": {
+        "@id": "node/410183444",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3808129,
+          55.0088874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410186242",
+      "properties": {
+        "@id": "node/410186242",
+        "button_operated": "no",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals",
+        "tactile_paving": "no",
+        "traffic_signals:sound": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4111935,
+          54.9764208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410230999",
+      "properties": {
+        "@id": "node/410230999",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4156001,
+          54.8938849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410231057",
+      "properties": {
+        "@id": "node/410231057",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4238303,
+          54.9917352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410231058",
+      "properties": {
+        "@id": "node/410231058",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4246686,
+          54.986347
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410231061",
+      "properties": {
+        "@id": "node/410231061",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4258772,
+          54.9772741
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410234556",
+      "properties": {
+        "@id": "node/410234556",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4413084,
+          54.9084649
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410244578",
+      "properties": {
+        "@id": "node/410244578",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "30",
+        "junction:radius": "18",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4608225,
+          54.9773578
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410244998",
+      "properties": {
+        "@id": "node/410244998",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:radius": "15",
+        "junction:shape": "rectangle",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4641866,
+          54.9791558
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410250993",
+      "properties": {
+        "@id": "node/410250993",
+        "button_operated": "no",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals",
+        "tactile_paving": "no",
+        "traffic_signals:sound": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4150437,
+          54.9575628
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410257328",
+      "properties": {
+        "@id": "node/410257328",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4511334,
+          54.9506199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410257334",
+      "properties": {
+        "@id": "node/410257334",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4505576,
+          54.9503097
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410257873",
+      "properties": {
+        "@id": "node/410257873",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4516559,
+          54.9502124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410345699",
+      "properties": {
+        "@id": "node/410345699",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4369431,
+          54.9322791
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410359517",
+      "properties": {
+        "@id": "node/410359517",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3880702,
+          54.9782791
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410367325",
+      "properties": {
+        "@id": "node/410367325",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4326259,
+          54.9871563
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410367329",
+      "properties": {
+        "@id": "node/410367329",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4315078,
+          54.9921707
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410368182",
+      "properties": {
+        "@id": "node/410368182",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.454561,
+          54.9897468
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410410135",
+      "properties": {
+        "@id": "node/410410135",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3828189,
+          54.9704723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410410136",
+      "properties": {
+        "@id": "node/410410136",
+        "highway": "traffic_signals",
+        "junction:radius": "14"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.389597,
+          54.9709539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410410137",
+      "properties": {
+        "@id": "node/410410137",
+        "highway": "traffic_signals",
+        "junction:radius": "9"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3992451,
+          54.9715635
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410410138",
+      "properties": {
+        "@id": "node/410410138",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "30",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3988418,
+          54.9738785
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410410139",
+      "properties": {
+        "@id": "node/410410139",
+        "highway": "traffic_signals",
+        "junction:radius": "13"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3988765,
+          54.9736957
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410410146",
+      "properties": {
+        "@id": "node/410410146",
+        "highway": "traffic_signals",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.412728,
+          54.9856919
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410410148",
+      "properties": {
+        "@id": "node/410410148",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4135962,
+          54.9799434
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410410149",
+      "properties": {
+        "@id": "node/410410149",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4140921,
+          54.9574044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410410150",
+      "properties": {
+        "@id": "node/410410150",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4340309,
+          54.9345014
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410410151",
+      "properties": {
+        "@id": "node/410410151",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.396152,
+          54.99019
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410410153",
+      "properties": {
+        "@id": "node/410410153",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3498959,
+          55.0075092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410498910",
+      "properties": {
+        "@id": "node/410498910",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4433165,
+          54.9149797
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410519297",
+      "properties": {
+        "@id": "node/410519297",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4570277,
+          54.9115853
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410520306",
+      "properties": {
+        "@id": "node/410520306",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4570218,
+          54.9118572
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410538240",
+      "properties": {
+        "@id": "node/410538240",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4475657,
+          54.9085102
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410551251",
+      "properties": {
+        "@id": "node/410551251",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4357627,
+          54.933156
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410583515",
+      "properties": {
+        "@id": "node/410583515",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.426531,
+          54.9409384
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410583516",
+      "properties": {
+        "@id": "node/410583516",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4218039,
+          54.9391518
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410585897",
+      "properties": {
+        "@id": "node/410585897",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4244167,
+          54.9428965
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410594071",
+      "properties": {
+        "@id": "node/410594071",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4194151,
+          54.9474408
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410667304",
+      "properties": {
+        "@id": "node/410667304",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4162929,
+          54.9219947
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410673831",
+      "properties": {
+        "@id": "node/410673831",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4163244,
+          54.9250253
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410808091",
+      "properties": {
+        "@id": "node/410808091",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2965592,
+          55.0474514
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410814837",
+      "properties": {
+        "@id": "node/410814837",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3239472,
+          55.0425958
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410814853",
+      "properties": {
+        "@id": "node/410814853",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3352622,
+          55.0407991
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410815128",
+      "properties": {
+        "@id": "node/410815128",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3240497,
+          55.0427103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/410817441",
+      "properties": {
+        "@id": "node/410817441",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2999376,
+          55.0528138
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/411688873",
+      "properties": {
+        "@id": "node/411688873",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3781279,
+          54.9764928
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/411705455",
+      "properties": {
+        "@id": "node/411705455",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:radius": "15",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3965165,
+          54.9642599
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/419484342",
+      "properties": {
+        "@id": "node/419484342",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4017349,
+          55.0042326
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/421848292",
+      "properties": {
+        "@id": "node/421848292",
+        "highway": "traffic_signals",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3985398,
+          54.9756472
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/440255553",
+      "properties": {
+        "@id": "node/440255553",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3146876,
+          55.0453131
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/440255556",
+      "properties": {
+        "@id": "node/440255556",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3147464,
+          55.0454485
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/440255559",
+      "properties": {
+        "@id": "node/440255559",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3143785,
+          55.0455191
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/440255561",
+      "properties": {
+        "@id": "node/440255561",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3143207,
+          55.0453842
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/453025657",
+      "properties": {
+        "@id": "node/453025657",
+        "highway": "traffic_signals",
+        "junction:radius": "9",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3950911,
+          54.9713157
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/453025677",
+      "properties": {
+        "@id": "node/453025677",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.287495,
+          55.0329759
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/453025678",
+      "properties": {
+        "@id": "node/453025678",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2872771,
+          55.0330223
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/453025697",
+      "properties": {
+        "@id": "node/453025697",
+        "highway": "traffic_signals",
+        "junction:radius": "12",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4087282,
+          54.9908753
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/453025699",
+      "properties": {
+        "@id": "node/453025699",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4118247,
+          54.9910331
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/453025701",
+      "properties": {
+        "@id": "node/453025701",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3973259,
+          54.9827474
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/456011468",
+      "properties": {
+        "@id": "node/456011468",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3879927,
+          54.9524633
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/456011481",
+      "properties": {
+        "@id": "node/456011481",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3874611,
+          54.9548514
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/456011906",
+      "properties": {
+        "@id": "node/456011906",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.410238,
+          54.9831044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/456976512",
+      "properties": {
+        "@id": "node/456976512",
+        "highway": "traffic_signals",
+        "traffic_signals": "traffic_lights"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3397528,
+          55.010194
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/456976649",
+      "properties": {
+        "@id": "node/456976649",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2798851,
+          55.042006
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/465238027",
+      "properties": {
+        "@id": "node/465238027",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3761582,
+          55.023549
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/472330260",
+      "properties": {
+        "@id": "node/472330260",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3568808,
+          55.0220691
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/472330263",
+      "properties": {
+        "@id": "node/472330263",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3759451,
+          55.0219456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/472791483",
+      "properties": {
+        "@id": "node/472791483",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4045972,
+          54.9718995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/472928931",
+      "properties": {
+        "@id": "node/472928931",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3127825,
+          54.9321254
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/472928942",
+      "properties": {
+        "@id": "node/472928942",
+        "button_operated": "no",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.323936,
+          54.9317565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/473371879",
+      "properties": {
+        "@id": "node/473371879",
+        "highway": "traffic_signals",
+        "junction:radius": "12",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3767811,
+          54.9940564
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/473371895",
+      "properties": {
+        "@id": "node/473371895",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25",
+        "junction:radius": "15",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.372647,
+          54.9959166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/473373966",
+      "properties": {
+        "@id": "node/473373966",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3827915,
+          54.9395943
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/473492459",
+      "properties": {
+        "@id": "node/473492459",
+        "button_operated": "no",
+        "highway": "traffic_signals",
+        "tactile_paving": "no",
+        "traffic_signals:direction": "both",
+        "traffic_signals:sound": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4192829,
+          55.0596104
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474622837",
+      "properties": {
+        "@id": "node/474622837",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3824632,
+          55.0234614
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474622841",
+      "properties": {
+        "@id": "node/474622841",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.408049,
+          55.0234937
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474622843",
+      "properties": {
+        "@id": "node/474622843",
+        "highway": "traffic_signals",
+        "lit": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3764745,
+          55.0261125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474622849",
+      "properties": {
+        "@id": "node/474622849",
+        "highway": "traffic_signals",
+        "lit": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3770731,
+          55.0306887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474622854",
+      "properties": {
+        "@id": "node/474622854",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4127674,
+          55.0274644
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474622865",
+      "properties": {
+        "@id": "node/474622865",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4047919,
+          55.0015122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474622867",
+      "properties": {
+        "@id": "node/474622867",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4142171,
+          54.976591
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474622881",
+      "properties": {
+        "@id": "node/474622881",
+        "highway": "traffic_signals",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3838358,
+          54.9680281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474622894",
+      "properties": {
+        "@id": "node/474622894",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4504463,
+          54.9219804
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474623147",
+      "properties": {
+        "@id": "node/474623147",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3649625,
+          55.001975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474623170",
+      "properties": {
+        "@id": "node/474623170",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.293204,
+          55.0423321
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/474952563",
+      "properties": {
+        "@id": "node/474952563",
+        "highway": "traffic_signals",
+        "junction:radius": "5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3462315,
+          55.0056266
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/484756689",
+      "properties": {
+        "@id": "node/484756689",
+        "button_operated": "no",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4203318,
+          55.0190808
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/494771578",
+      "properties": {
+        "@id": "node/494771578",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3863307,
+          54.9471813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/494771604",
+      "properties": {
+        "@id": "node/494771604",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3758458,
+          54.9464543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/496176398",
+      "properties": {
+        "@id": "node/496176398",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2812827,
+          54.972806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/496176404",
+      "properties": {
+        "@id": "node/496176404",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3087141,
+          55.0374297
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/537521180",
+      "properties": {
+        "@id": "node/537521180",
+        "highway": "traffic_signals",
+        "junction:radius": "9"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3777867,
+          54.9785453
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/574733570",
+      "properties": {
+        "@id": "node/574733570",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2495249,
+          54.9945649
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/594812741",
+      "properties": {
+        "@id": "node/594812741",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.1850425,
+          55.008317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/595530921",
+      "properties": {
+        "@id": "node/595530921",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2635052,
+          54.9937718
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/608985072",
+      "properties": {
+        "@id": "node/608985072",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2877283,
+          54.9939844
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/610221106",
+      "properties": {
+        "@id": "node/610221106",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3814868,
+          54.9983873
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/612933704",
+      "properties": {
+        "@id": "node/612933704",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2267166,
+          54.992216
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/612933758",
+      "properties": {
+        "@id": "node/612933758",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3921509,
+          54.984585
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/612933774",
+      "properties": {
+        "@id": "node/612933774",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.249368,
+          55.0340372
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/612933791",
+      "properties": {
+        "@id": "node/612933791",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.265478,
+          55.0289954
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/615443356",
+      "properties": {
+        "@id": "node/615443356",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.40561,
+          55.012069
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/621219536",
+      "properties": {
+        "@id": "node/621219536",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3727769,
+          54.9968818
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/621219576",
+      "properties": {
+        "@id": "node/621219576",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3648591,
+          54.9988056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/621219582",
+      "properties": {
+        "@id": "node/621219582",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3730354,
+          54.998875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/623983354",
+      "properties": {
+        "@id": "node/623983354",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3290076,
+          55.0317892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/623983451",
+      "properties": {
+        "@id": "node/623983451",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3419847,
+          55.0339189
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/633125566",
+      "properties": {
+        "@id": "node/633125566",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3568133,
+          55.0014453
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/638913836",
+      "properties": {
+        "@id": "node/638913836",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2861031,
+          54.9761672
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/663562361",
+      "properties": {
+        "@id": "node/663562361",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3504073,
+          54.9478952
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/726939374",
+      "properties": {
+        "@id": "node/726939374",
+        "highway": "traffic_signals",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.304591,
+          54.9734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/726939395",
+      "properties": {
+        "@id": "node/726939395",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:radius": "14"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3044452,
+          54.9735327
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/731804743",
+      "properties": {
+        "@id": "node/731804743",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2784119,
+          54.9708984
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/731804823",
+      "properties": {
+        "@id": "node/731804823",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2757249,
+          54.969185
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/732032058",
+      "properties": {
+        "@id": "node/732032058",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2068444,
+          54.9993568
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/737359258",
+      "properties": {
+        "@id": "node/737359258",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4878013,
+          54.9938489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/746996627",
+      "properties": {
+        "@id": "node/746996627",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3159586,
+          55.0175014
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/771642712",
+      "properties": {
+        "@id": "node/771642712",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.420083,
+          55.034832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/771643628",
+      "properties": {
+        "@id": "node/771643628",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4683704,
+          55.0349946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/773452124",
+      "properties": {
+        "@id": "node/773452124",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4111447,
+          54.9856187
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/794163072",
+      "properties": {
+        "@id": "node/794163072",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3121993,
+          54.9285415
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/827194498",
+      "properties": {
+        "@id": "node/827194498",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3625497,
+          55.0090717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/827194540",
+      "properties": {
+        "@id": "node/827194540",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3685766,
+          55.0090034
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/862678023",
+      "properties": {
+        "@id": "node/862678023",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4882239,
+          54.9939435
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/927668082",
+      "properties": {
+        "@id": "node/927668082",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.269395,
+          54.9916862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/929841703",
+      "properties": {
+        "@id": "node/929841703",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4559024,
+          54.917724
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/940960089",
+      "properties": {
+        "@id": "node/940960089",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3195961,
+          54.9791633
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/940960091",
+      "properties": {
+        "@id": "node/940960091",
+        "highway": "traffic_signals",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3199497,
+          54.9787231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/941363351",
+      "properties": {
+        "@id": "node/941363351",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4006132,
+          54.958527
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/947872215",
+      "properties": {
+        "@id": "node/947872215",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3793894,
+          55.0235021
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/959460444",
+      "properties": {
+        "@id": "node/959460444",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2774097,
+          54.9988142
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/959460456",
+      "properties": {
+        "@id": "node/959460456",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2798972,
+          55.0008991
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/986431972",
+      "properties": {
+        "@id": "node/986431972",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:radius": "12",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3450254,
+          54.9887209
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/986432056",
+      "properties": {
+        "@id": "node/986432056",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:radius": "12",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3449667,
+          54.9887769
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/988614689",
+      "properties": {
+        "@id": "node/988614689",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3560963,
+          54.9974918
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1015938752",
+      "properties": {
+        "@id": "node/1015938752",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4152674,
+          54.9554983
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1024757101",
+      "properties": {
+        "@id": "node/1024757101",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4475016,
+          55.0389047
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1025213884",
+      "properties": {
+        "@id": "node/1025213884",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.5202563,
+          55.0016472
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1039310449",
+      "properties": {
+        "@id": "node/1039310449",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3287572,
+          55.0486909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1119771759",
+      "properties": {
+        "@id": "node/1119771759",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3651491,
+          55.0267356
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1204013060",
+      "properties": {
+        "@id": "node/1204013060",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3811,
+          54.9777548
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1222767467",
+      "properties": {
+        "@id": "node/1222767467",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "30"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3871528,
+          54.9731904
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1222767470",
+      "properties": {
+        "@id": "node/1222767470",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3788933,
+          54.9726541
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1222767472",
+      "properties": {
+        "@id": "node/1222767472",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3789154,
+          54.9725249
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1222767475",
+      "properties": {
+        "@id": "node/1222767475",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3871735,
+          54.9730547
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1223933218",
+      "properties": {
+        "@id": "node/1223933218",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3860061,
+          54.978138
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1259864527",
+      "properties": {
+        "@id": "node/1259864527",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3755196,
+          55.0185054
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1261052540",
+      "properties": {
+        "@id": "node/1261052540",
+        "highway": "traffic_signals",
+        "lit": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3651826,
+          55.0293734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1456565088",
+      "properties": {
+        "@id": "node/1456565088",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4174784,
+          54.9750587
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1605994646",
+      "properties": {
+        "@id": "node/1605994646",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4104035,
+          55.0254621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1633610029",
+      "properties": {
+        "@id": "node/1633610029",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2685746,
+          54.9849407
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1707913818",
+      "properties": {
+        "@id": "node/1707913818",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "6"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3874786,
+          54.9732052
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1732771319",
+      "properties": {
+        "@id": "node/1732771319",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3972031,
+          55.0232268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1739916725",
+      "properties": {
+        "@id": "node/1739916725",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3870599,
+          54.9487075
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1952301682",
+      "properties": {
+        "@id": "node/1952301682",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2611507,
+          55.0425619
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1952301684",
+      "properties": {
+        "@id": "node/1952301684",
+        "highway": "traffic_signals",
+        "junction:radius": "12",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.267554,
+          55.0345457
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1952301685",
+      "properties": {
+        "@id": "node/1952301685",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2692287,
+          55.0321994
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1952301687",
+      "properties": {
+        "@id": "node/1952301687",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2693826,
+          55.0322404
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1952301688",
+      "properties": {
+        "@id": "node/1952301688",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2610181,
+          55.0425032
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1952301689",
+      "properties": {
+        "@id": "node/1952301689",
+        "highway": "traffic_signals",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2674243,
+          55.0347128
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1952301696",
+      "properties": {
+        "@id": "node/1952301696",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2646015,
+          55.0380149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1952301697",
+      "properties": {
+        "@id": "node/1952301697",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2647784,
+          55.0380603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1952356974",
+      "properties": {
+        "@id": "node/1952356974",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2945357,
+          55.0256356
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1952356978",
+      "properties": {
+        "@id": "node/1952356978",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3013383,
+          55.023246
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2010073048",
+      "properties": {
+        "@id": "node/2010073048",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "35",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3318749,
+          55.0127056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2010073053",
+      "properties": {
+        "@id": "node/2010073053",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3458217,
+          55.0061158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2010073062",
+      "properties": {
+        "@id": "node/2010073062",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3597875,
+          54.9944114
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2010073064",
+      "properties": {
+        "@id": "node/2010073064",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3602524,
+          54.9940163
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2010076692",
+      "properties": {
+        "@id": "node/2010076692",
+        "highway": "traffic_signals",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.346363,
+          55.0056815
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2037688838",
+      "properties": {
+        "@id": "node/2037688838",
+        "highway": "traffic_signals",
+        "junction:radius": "9"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3874246,
+          54.9550194
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2044461816",
+      "properties": {
+        "@id": "node/2044461816",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.299789,
+          54.9766717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2047702291",
+      "properties": {
+        "@id": "node/2047702291",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "28",
+        "junction:radius": "10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3419956,
+          54.972745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2049278799",
+      "properties": {
+        "@id": "node/2049278799",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3259043,
+          54.9343836
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2131787631",
+      "properties": {
+        "@id": "node/2131787631",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3720589,
+          54.9911496
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2131787634",
+      "properties": {
+        "@id": "node/2131787634",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3725313,
+          54.9911316
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2131791362",
+      "properties": {
+        "@id": "node/2131791362",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "30",
+        "junction:radius": "17",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3804924,
+          54.9827668
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2131791363",
+      "properties": {
+        "@id": "node/2131791363",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "30",
+        "junction:radius": "10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3804848,
+          54.9817036
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2131791365",
+      "properties": {
+        "@id": "node/2131791365",
+        "highway": "traffic_signals",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3812727,
+          54.9777677
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2131791369",
+      "properties": {
+        "@id": "node/2131791369",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3829945,
+          54.9704844
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2131791372",
+      "properties": {
+        "@id": "node/2131791372",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "28",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3839875,
+          54.9680481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2131791375",
+      "properties": {
+        "@id": "node/2131791375",
+        "highway": "traffic_signals",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3860139,
+          54.9622991
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2131791376",
+      "properties": {
+        "@id": "node/2131791376",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3881602,
+          54.952473
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2131791378",
+      "properties": {
+        "@id": "node/2131791378",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3876317,
+          54.9548551
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2131874830",
+      "properties": {
+        "@id": "node/2131874830",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3865253,
+          54.9471795
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2162061345",
+      "properties": {
+        "@id": "node/2162061345",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "20",
+        "junction:radius": "12",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3198132,
+          54.9788594
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2289376908",
+      "properties": {
+        "@id": "node/2289376908",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3648945,
+          55.0202047
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2289376911",
+      "properties": {
+        "@id": "node/2289376911",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3648463,
+          55.0168384
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2289376916",
+      "properties": {
+        "@id": "node/2289376916",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3651234,
+          55.0168378
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2289376921",
+      "properties": {
+        "@id": "node/2289376921",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3648052,
+          55.0090375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2289376935",
+      "properties": {
+        "@id": "node/2289376935",
+        "button_operated": "no",
+        "highway": "traffic_signals",
+        "tactile_paving": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3651855,
+          55.0220628
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2289376938",
+      "properties": {
+        "@id": "node/2289376938",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.364826,
+          55.0133709
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2289376947",
+      "properties": {
+        "@id": "node/2289376947",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.365172,
+          55.0202018
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2289376956",
+      "properties": {
+        "@id": "node/2289376956",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3650643,
+          55.0090356
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2289376957",
+      "properties": {
+        "@id": "node/2289376957",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3650729,
+          55.0133698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2289376961",
+      "properties": {
+        "@id": "node/2289376961",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3647964,
+          55.0019746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2291383589",
+      "properties": {
+        "@id": "node/2291383589",
+        "highway": "traffic_signals",
+        "junction:radius": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3873888,
+          54.9821112
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2291383592",
+      "properties": {
+        "@id": "node/2291383592",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "30"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3892976,
+          54.9732911
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2291383596",
+      "properties": {
+        "@id": "node/2291383596",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.388205,
+          54.9782883
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2291383604",
+      "properties": {
+        "@id": "node/2291383604",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3869442,
+          54.9842255
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2291411152",
+      "properties": {
+        "@id": "node/2291411152",
+        "highway": "traffic_signals",
+        "junction:radius": "14"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3897524,
+          54.9709644
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2291411168",
+      "properties": {
+        "@id": "node/2291411168",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "33"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3893235,
+          54.973153
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2293550276",
+      "properties": {
+        "@id": "node/2293550276",
+        "button_operated": "no",
+        "highway": "traffic_signals",
+        "tactile_paving": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3649464,
+          55.0220654
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2295559695",
+      "properties": {
+        "@id": "node/2295559695",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3158959,
+          55.0174441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2338248896",
+      "properties": {
+        "@id": "node/2338248896",
+        "highway": "traffic_signals",
+        "traffic_signals": "traffic_lights"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.339835,
+          55.0102617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2342888265",
+      "properties": {
+        "@id": "node/2342888265",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3562074,
+          54.9975496
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2407120550",
+      "properties": {
+        "@id": "node/2407120550",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3134259,
+          54.9852092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2425458918",
+      "properties": {
+        "@id": "node/2425458918",
+        "highway": "traffic_signals",
+        "junction:radius": "6",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.384098,
+          54.9419717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2425458921",
+      "properties": {
+        "@id": "node/2425458921",
+        "highway": "traffic_signals",
+        "junction:radius": "6",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3839029,
+          54.9420023
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2425458978",
+      "properties": {
+        "@id": "node/2425458978",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3872411,
+          54.9486805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2436193524",
+      "properties": {
+        "@id": "node/2436193524",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.422427,
+          54.888984
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2444339982",
+      "properties": {
+        "@id": "node/2444339982",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3649793,
+          55.023738
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2453733005",
+      "properties": {
+        "@id": "node/2453733005",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4453755,
+          54.9084937
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2478499079",
+      "properties": {
+        "@id": "node/2478499079",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3382414,
+          54.9778561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2482088041",
+      "properties": {
+        "@id": "node/2482088041",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4325638,
+          54.9872393
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2491856680",
+      "properties": {
+        "@id": "node/2491856680",
+        "highway": "traffic_signals",
+        "junction:radius": "12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4127138,
+          54.9857936
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2491856687",
+      "properties": {
+        "@id": "node/2491856687",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4246532,
+          54.9864495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2491856693",
+      "properties": {
+        "@id": "node/2491856693",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4111298,
+          54.9857085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2491856695",
+      "properties": {
+        "@id": "node/2491856695",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4096707,
+          54.9856306
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2491860503",
+      "properties": {
+        "@id": "node/2491860503",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3869279,
+          54.9843096
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2491860514",
+      "properties": {
+        "@id": "node/2491860514",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3969559,
+          54.9849827
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2491860518",
+      "properties": {
+        "@id": "node/2491860518",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.392132,
+          54.984677
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2504790677",
+      "properties": {
+        "@id": "node/2504790677",
+        "button_operated": "yes",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals",
+        "tactile_paving": "no",
+        "traffic_signals:sound": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4147288,
+          55.0291015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2514703965",
+      "properties": {
+        "@id": "node/2514703965",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2140403,
+          54.9964363
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2746812972",
+      "properties": {
+        "@id": "node/2746812972",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4225022,
+          54.8890374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2812544375",
+      "properties": {
+        "@id": "node/2812544375",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2946064,
+          55.0257055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2822248331",
+      "properties": {
+        "@id": "node/2822248331",
+        "crossing:island": "no",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "10",
+        "junction:radius": "5",
+        "tactile_paving": "no",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3972439,
+          54.9714427
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2867933100",
+      "properties": {
+        "@id": "node/2867933100",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3651925,
+          55.0237367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2952394450",
+      "properties": {
+        "@id": "node/2952394450",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2616444,
+          55.0417282
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2952394451",
+      "properties": {
+        "@id": "node/2952394451",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.261786,
+          55.0417652
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3043043033",
+      "properties": {
+        "@id": "node/3043043033",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4518904,
+          54.9085408
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3081179963",
+      "properties": {
+        "@id": "node/3081179963",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3109818,
+          55.0368309
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3081179964",
+      "properties": {
+        "@id": "node/3081179964",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3106556,
+          55.036915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3148871019",
+      "properties": {
+        "@id": "node/3148871019",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2495366,
+          55.0287691
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3153005200",
+      "properties": {
+        "@id": "node/3153005200",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3030855,
+          55.0189513
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3161221892",
+      "properties": {
+        "@id": "node/3161221892",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3824653,
+          54.9726158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3161221893",
+      "properties": {
+        "@id": "node/3161221893",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3819564,
+          54.9727245
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3161221894",
+      "properties": {
+        "@id": "node/3161221894",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3826694,
+          54.9729025
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3161221895",
+      "properties": {
+        "@id": "node/3161221895",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3821637,
+          54.9730956
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3181683078",
+      "properties": {
+        "@id": "node/3181683078",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3529154,
+          54.9998535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3181683079",
+      "properties": {
+        "@id": "node/3181683079",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3535232,
+          54.9998656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3181683080",
+      "properties": {
+        "@id": "node/3181683080",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3535536,
+          55.000199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3181683081",
+      "properties": {
+        "@id": "node/3181683081",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3528567,
+          55.0002096
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3211939200",
+      "properties": {
+        "@id": "node/3211939200",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4268547,
+          55.0393264
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3318156623",
+      "properties": {
+        "@id": "node/3318156623",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2995982,
+          54.9879577
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3324731251",
+      "properties": {
+        "@id": "node/3324731251",
+        "highway": "traffic_signals",
+        "junction:radius": "9",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3772361,
+          54.9815289
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3324731631",
+      "properties": {
+        "@id": "node/3324731631",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3802651,
+          54.9819673
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3324731677",
+      "properties": {
+        "@id": "node/3324731677",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3805104,
+          54.9825874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3324731705",
+      "properties": {
+        "@id": "node/3324731705",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3756977,
+          54.9832561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3417344509",
+      "properties": {
+        "@id": "node/3417344509",
+        "highway": "traffic_signals",
+        "traffic_signals": "emergency"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4224585,
+          54.9447138
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3536170096",
+      "properties": {
+        "@id": "node/3536170096",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3877731,
+          54.982138
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3609536579",
+      "properties": {
+        "@id": "node/3609536579",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3768809,
+          54.9721
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3840725324",
+      "properties": {
+        "@id": "node/3840725324",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3787316,
+          54.9729556
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3899611968",
+      "properties": {
+        "@id": "node/3899611968",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2930266,
+          55.0416191
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3953178431",
+      "properties": {
+        "@id": "node/3953178431",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4326188,
+          54.9356213
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4122428225",
+      "properties": {
+        "@id": "node/4122428225",
+        "button_operated": "yes",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3570063,
+          55.0237446
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4208973904",
+      "properties": {
+        "@id": "node/4208973904",
+        "button_operated": "no",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4130112,
+          54.9662511
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5483871283",
+      "properties": {
+        "@id": "node/5483871283",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2917793,
+          54.9729397
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5483871284",
+      "properties": {
+        "@id": "node/5483871284",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2915999,
+          54.9728667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5724052800",
+      "properties": {
+        "@id": "node/5724052800",
+        "highway": "traffic_signals",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2673559,
+          55.0345447
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5724052801",
+      "properties": {
+        "@id": "node/5724052801",
+        "highway": "traffic_signals",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2672969,
+          55.0346202
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5726289595",
+      "properties": {
+        "@id": "node/5726289595",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4055893,
+          55.0121271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5726427695",
+      "properties": {
+        "@id": "node/5726427695",
+        "highway": "traffic_signals",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.386767,
+          54.9842787
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5726427702",
+      "properties": {
+        "@id": "node/5726427702",
+        "highway": "traffic_signals",
+        "junction:radius": "1",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3200807,
+          54.9786003
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5726445995",
+      "properties": {
+        "@id": "node/5726445995",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3651888,
+          55.0240898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6048004660",
+      "properties": {
+        "@id": "node/6048004660",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2843851,
+          54.9748643
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6471805139",
+      "properties": {
+        "@id": "node/6471805139",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3773731,
+          54.9805457
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6471805140",
+      "properties": {
+        "@id": "node/6471805140",
+        "highway": "traffic_signals",
+        "junction:radius": "1",
+        "junction:shape": "rectangle",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3772778,
+          54.9806521
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6471805144",
+      "properties": {
+        "@id": "node/6471805144",
+        "highway": "traffic_signals",
+        "junction:radius": "9",
+        "junction:shape": "rectangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.377109,
+          54.9815202
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6541555491",
+      "properties": {
+        "@id": "node/6541555491",
+        "highway": "traffic_signals",
+        "junction:radius": "0.1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3889869,
+          54.9635706
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7874312058",
+      "properties": {
+        "@id": "node/7874312058",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2821067,
+          54.9965644
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7874312059",
+      "properties": {
+        "@id": "node/7874312059",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.282313,
+          54.9967036
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8227346606",
+      "properties": {
+        "@id": "node/8227346606",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2996459,
+          55.0019256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8227355209",
+      "properties": {
+        "@id": "node/8227355209",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3148645,
+          54.9952794
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8227355295",
+      "properties": {
+        "@id": "node/8227355295",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3349019,
+          54.9902324
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8375950297",
+      "properties": {
+        "@id": "node/8375950297",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3258267,
+          54.9799193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8559339027",
+      "properties": {
+        "@id": "node/8559339027",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4096304,
+          54.9833417
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8559339033",
+      "properties": {
+        "@id": "node/8559339033",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4105632,
+          54.9834189
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8559339094",
+      "properties": {
+        "@id": "node/8559339094",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4110922,
+          54.9857065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8559339095",
+      "properties": {
+        "@id": "node/8559339095",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4111064,
+          54.9856167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9103892633",
+      "properties": {
+        "@id": "node/9103892633",
+        "button_operated": "yes",
+        "crossing": "traffic_signals",
+        "highway": "traffic_signals",
+        "tactile_paving": "no",
+        "traffic_signals:sound": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4148863,
+          55.0290383
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9103892635",
+      "properties": {
+        "@id": "node/9103892635",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4129026,
+          55.0274082
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9131819343",
+      "properties": {
+        "@id": "node/9131819343",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.376387,
+          54.9833943
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9758661685",
+      "properties": {
+        "@id": "node/9758661685",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2995361,
+          55.0018532
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9758661703",
+      "properties": {
+        "@id": "node/9758661703",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3147417,
+          54.995195
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9761498684",
+      "properties": {
+        "@id": "node/9761498684",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.289141,
+          55.0067206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10581527041",
+      "properties": {
+        "@id": "node/10581527041",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "7"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4121278,
+          54.9746065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10926699397",
+      "properties": {
+        "@id": "node/10926699397",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4371896,
+          54.9321223
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11355356955",
+      "properties": {
+        "@id": "node/11355356955",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3452223,
+          54.9885403
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11362475218",
+      "properties": {
+        "@id": "node/11362475218",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3720891,
+          54.9424524
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11362475219",
+      "properties": {
+        "@id": "node/11362475219",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3719007,
+          54.9421424
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11368170864",
+      "properties": {
+        "@id": "node/11368170864",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2480783,
+          54.9854462
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11368210272",
+      "properties": {
+        "@id": "node/11368210272",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2477319,
+          54.9821193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11374797794",
+      "properties": {
+        "@id": "node/11374797794",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3722452,
+          54.9381448
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11374797809",
+      "properties": {
+        "@id": "node/11374797809",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3723003,
+          54.937929
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11391385583",
+      "properties": {
+        "@id": "node/11391385583",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2936878,
+          55.0417058
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11391385601",
+      "properties": {
+        "@id": "node/11391385601",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2922375,
+          55.0421374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11609654010",
+      "properties": {
+        "@id": "node/11609654010",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2924895,
+          54.9802338
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11609654014",
+      "properties": {
+        "@id": "node/11609654014",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2990548,
+          54.9846261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11609654021",
+      "properties": {
+        "@id": "node/11609654021",
+        "highway": "traffic_signals",
+        "traffic_signals:sound": "no",
+        "traffic_signals:vibration": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3021495,
+          54.9866787
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11641029252",
+      "properties": {
+        "@id": "node/11641029252",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.5202154,
+          55.0017131
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12007219880",
+      "properties": {
+        "@id": "node/12007219880",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3147521,
+          54.9953332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12007219883",
+      "properties": {
+        "@id": "node/12007219883",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3146293,
+          54.9952487
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12007219892",
+      "properties": {
+        "@id": "node/12007219892",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3051111,
+          54.9887523
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12007219893",
+      "properties": {
+        "@id": "node/12007219893",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3050385,
+          54.9887009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12007219894",
+      "properties": {
+        "@id": "node/12007219894",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3048989,
+          54.9887656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12007219895",
+      "properties": {
+        "@id": "node/12007219895",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3049735,
+          54.9888161
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12128184228",
+      "properties": {
+        "@id": "node/12128184228",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2862716,
+          54.9762714
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12128184231",
+      "properties": {
+        "@id": "node/12128184231",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2864146,
+          54.9761953
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12128184232",
+      "properties": {
+        "@id": "node/12128184232",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2862461,
+          54.9760911
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12149444694",
+      "properties": {
+        "@id": "node/12149444694",
+        "bicycle": "yes",
+        "description": "Светофор для велосипедистов",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2479128,
+          54.9854538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12149444695",
+      "properties": {
+        "@id": "node/12149444695",
+        "bicycle": "yes",
+        "description": "Светофор для велосипедистов",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2475641,
+          54.9821277
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12290572546",
+      "properties": {
+        "@id": "node/12290572546",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2484425,
+          54.9887146
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12348686286",
+      "properties": {
+        "@id": "node/12348686286",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3762537,
+          54.9831326
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12348691803",
+      "properties": {
+        "@id": "node/12348691803",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3758037,
+          54.9835822
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12356311034",
+      "properties": {
+        "@id": "node/12356311034",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2850139,
+          55.0295105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12356311037",
+      "properties": {
+        "@id": "node/12356311037",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2707021,
+          55.0290809
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12356311038",
+      "properties": {
+        "@id": "node/12356311038",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2854405,
+          55.0290714
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12356311043",
+      "properties": {
+        "@id": "node/12356311043",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2845036,
+          55.0291201
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12356311046",
+      "properties": {
+        "@id": "node/12356311046",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2712271,
+          55.0292773
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12356581640",
+      "properties": {
+        "@id": "node/12356581640",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2714674,
+          55.0291115
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12384576249",
+      "properties": {
+        "@id": "node/12384576249",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3022722,
+          54.9867619
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12384576250",
+      "properties": {
+        "@id": "node/12384576250",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.302115,
+          54.9868376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12422612791",
+      "properties": {
+        "@id": "node/12422612791",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3029251,
+          55.0190258
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12425609823",
+      "properties": {
+        "@id": "node/12425609823",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2482379,
+          54.9854401
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12425609826",
+      "properties": {
+        "@id": "node/12425609826",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2478866,
+          54.982115
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12460922503",
+      "properties": {
+        "@id": "node/12460922503",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2758048,
+          54.9691423
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12460922507",
+      "properties": {
+        "@id": "node/12460922507",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2842557,
+          54.97493
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12460922509",
+      "properties": {
+        "@id": "node/12460922509",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2811807,
+          54.9728568
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12460922521",
+      "properties": {
+        "@id": "node/12460922521",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2783317,
+          54.9709376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12827466718",
+      "properties": {
+        "@id": "node/12827466718",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3788345,
+          54.972926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12827466719",
+      "properties": {
+        "@id": "node/12827466719",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3790111,
+          54.9720659
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12827466721",
+      "properties": {
+        "@id": "node/12827466721",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3787363,
+          54.9725184
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828136420",
+      "properties": {
+        "@id": "node/12828136420",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3402186,
+          54.9748994
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828136421",
+      "properties": {
+        "@id": "node/12828136421",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3408555,
+          54.9747491
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828136422",
+      "properties": {
+        "@id": "node/12828136422",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3403506,
+          54.9751537
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828136423",
+      "properties": {
+        "@id": "node/12828136423",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3389358,
+          54.9775063
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828136424",
+      "properties": {
+        "@id": "node/12828136424",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "10",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3387768,
+          54.9779991
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828136425",
+      "properties": {
+        "@id": "node/12828136425",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "5",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.338588,
+          54.9780682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828136427",
+      "properties": {
+        "@id": "node/12828136427",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3392107,
+          54.9777454
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828136987",
+      "properties": {
+        "@id": "node/12828136987",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3418408,
+          54.9729746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828136990",
+      "properties": {
+        "@id": "node/12828136990",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3422558,
+          54.9726984
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828154750",
+      "properties": {
+        "@id": "node/12828154750",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3306555,
+          54.9785306
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828154751",
+      "properties": {
+        "@id": "node/12828154751",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3309965,
+          54.9787138
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828154753",
+      "properties": {
+        "@id": "node/12828154753",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3308876,
+          54.9783415
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828154754",
+      "properties": {
+        "@id": "node/12828154754",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3311679,
+          54.9786113
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828154755",
+      "properties": {
+        "@id": "node/12828154755",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3283522,
+          54.9789252
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828154756",
+      "properties": {
+        "@id": "node/12828154756",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3278513,
+          54.9787695
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828154757",
+      "properties": {
+        "@id": "node/12828154757",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.327715,
+          54.9790106
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828154758",
+      "properties": {
+        "@id": "node/12828154758",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3248745,
+          54.9801922
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828154761",
+      "properties": {
+        "@id": "node/12828154761",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3242287,
+          54.9805808
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828154762",
+      "properties": {
+        "@id": "node/12828154762",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3235384,
+          54.9807746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828166934",
+      "properties": {
+        "@id": "node/12828166934",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3345834,
+          54.9840319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828166935",
+      "properties": {
+        "@id": "node/12828166935",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3350485,
+          54.984357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828166936",
+      "properties": {
+        "@id": "node/12828166936",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3345764,
+          54.9844018
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828166937",
+      "properties": {
+        "@id": "node/12828166937",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.33504,
+          54.9839705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828173662",
+      "properties": {
+        "@id": "node/12828173662",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2691767,
+          54.9853068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828173665",
+      "properties": {
+        "@id": "node/12828173665",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2685231,
+          54.9853548
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828216205",
+      "properties": {
+        "@id": "node/12828216205",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2897568,
+          55.0364706
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828216206",
+      "properties": {
+        "@id": "node/12828216206",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2897939,
+          55.0369751
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828216207",
+      "properties": {
+        "@id": "node/12828216207",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2901289,
+          55.0366727
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12828216208",
+      "properties": {
+        "@id": "node/12828216208",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2892496,
+          55.0366769
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12846371609",
+      "properties": {
+        "@id": "node/12846371609",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.298929,
+          54.9846879
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13030900603",
+      "properties": {
+        "@id": "node/13030900603",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2925621,
+          54.9802829
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13030900604",
+      "properties": {
+        "@id": "node/13030900604",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2924149,
+          54.9803551
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13070153900",
+      "properties": {
+        "@id": "node/13070153900",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "25",
+        "junction:radius": "10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3421929,
+          54.9727885
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13086227204",
+      "properties": {
+        "@id": "node/13086227204",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3863984,
+          54.947321
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13086527783",
+      "properties": {
+        "@id": "node/13086527783",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4124904,
+          54.9745204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13086527785",
+      "properties": {
+        "@id": "node/13086527785",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4117545,
+          54.974708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13108442714",
+      "properties": {
+        "@id": "node/13108442714",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "19"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3876996,
+          54.954575
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13114016462",
+      "properties": {
+        "@id": "node/13114016462",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3717121,
+          54.9910815
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13114016463",
+      "properties": {
+        "@id": "node/13114016463",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3720157,
+          54.9908841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13115882966",
+      "properties": {
+        "@id": "node/13115882966",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3196423,
+          54.9786171
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13120596731",
+      "properties": {
+        "@id": "node/13120596731",
+        "highway": "traffic_signals",
+        "junction:radius": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3196443,
+          54.9788859
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13124698994",
+      "properties": {
+        "@id": "node/13124698994",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.382169,
+          54.9383126
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13127314837",
+      "properties": {
+        "@id": "node/13127314837",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3647932,
+          54.9950744
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13135739850",
+      "properties": {
+        "@id": "node/13135739850",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.414495,
+          54.9663413
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13135739851",
+      "properties": {
+        "@id": "node/13135739851",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4140031,
+          54.9659834
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13135856127",
+      "properties": {
+        "@id": "node/13135856127",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.355955,
+          54.9976155
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13137356826",
+      "properties": {
+        "@id": "node/13137356826",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.365164,
+          54.995925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13140261229",
+      "properties": {
+        "@id": "node/13140261229",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3324013,
+          55.0125681
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13140261230",
+      "properties": {
+        "@id": "node/13140261230",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3315914,
+          55.0126633
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13149787655",
+      "properties": {
+        "@id": "node/13149787655",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "forward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3830996,
+          54.9702276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13152271929",
+      "properties": {
+        "@id": "node/13152271929",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3199587,
+          54.9792915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13152394903",
+      "properties": {
+        "@id": "node/13152394903",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3594677,
+          54.9945011
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13152394904",
+      "properties": {
+        "@id": "node/13152394904",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3603824,
+          54.9939083
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13152394905",
+      "properties": {
+        "@id": "node/13152394905",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3597318,
+          54.9937911
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13152394906",
+      "properties": {
+        "@id": "node/13152394906",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3600227,
+          54.9945118
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13154996736",
+      "properties": {
+        "@id": "node/13154996736",
+        "highway": "traffic_signals",
+        "junction:cluster:radius": "10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.377063,
+          54.9816467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13155279027",
+      "properties": {
+        "@id": "node/13155279027",
+        "highway": "traffic_signals",
+        "junction:radius": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4109904,
+          54.9856108
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13155279028",
+      "properties": {
+        "@id": "node/13155279028",
+        "highway": "traffic_signals",
+        "junction:radius": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4112878,
+          54.985717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13155279030",
+      "properties": {
+        "@id": "node/13155279030",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.4130732,
+          54.9858138
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13158342273",
+      "properties": {
+        "@id": "node/13158342273",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3791929,
+          54.9726741
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13164524936",
+      "properties": {
+        "@id": "node/13164524936",
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "backward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3569508,
+          55.0017521
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13185284341",
+      "properties": {
+        "@id": "node/13185284341",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3043745,
+          54.9733256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13269575999",
+      "properties": {
+        "@id": "node/13269575999",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2677181,
+          55.0347921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13282880754",
+      "properties": {
+        "@id": "node/13282880754",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2485464,
+          54.9884044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13282880755",
+      "properties": {
+        "@id": "node/13282880755",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2482125,
+          54.9885501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13282880756",
+      "properties": {
+        "@id": "node/13282880756",
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.2487717,
+          54.9886201
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13943179196",
+      "properties": {
+        "@id": "node/13943179196",
+        "highway": "traffic_signals"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.3012596,
+          55.0231772
+        ]
+      }
+    }
+  ]
+}

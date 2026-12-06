@@ -23,6 +23,8 @@ var rivers: RiverMap
 var districts: DistrictMap
 var roads: RoadMap
 
+var traffic_signals: TrafficSignalsMap
+
 var theme_button: Button
 
 var district_panel: PanelContainer
@@ -122,6 +124,8 @@ func _ready() -> void:
 		districts.district_deselected.connect(_on_district_deselected)
 	roads = get_node_or_null(roads_path) as RoadMap
 
+	traffic_signals = get_node_or_null("TrafficSignalsMap") as TrafficSignalsMap
+
 	if roads != null:
 		roads.street_selected.connect(_on_street_selected)
 		roads.street_deselected.connect(_on_street_deselected)
@@ -130,6 +134,7 @@ func _ready() -> void:
 	_create_district_panel()
 	_create_traffic_panel()
 	_create_street_panel()
+	_create_traffic_legend()
 	apply_theme()
 
 
@@ -360,6 +365,13 @@ func _input(event: InputEvent) -> void:
 		return
 
 	var mouse_position := get_global_mouse_position()
+
+	if traffic_signals != null and traffic_signals.select_signal_at(mouse_position):
+		if districts != null:
+			districts._clear_selection()
+
+		get_viewport().set_input_as_handled()
+		return
 
 	# Сначала проверяем улицу.
 	if roads != null and roads.select_street_at(mouse_position):
@@ -859,8 +871,9 @@ func _create_street_panel() -> void:
 	slider_container.add_child(max_label)
 
 	var reset_button := Button.new()
-	reset_button.text = "СБРОСИТЬ ИНДИВИДУАЛЬНУЮ НАСТРОЙКУ"
+	reset_button.text = "СБРОСИТЬ НАСТРОЙКУ"
 	reset_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	reset_button.clip_text = true
 	reset_button.pressed.connect(_reset_selected_street_congestion)
 	content.add_child(reset_button)
 
@@ -942,3 +955,82 @@ func _clear_street_selection() -> void:
 		return
 
 	roads._clear_street_selection()
+
+
+func _create_traffic_legend() -> void:
+	var canvas := get_node_or_null("DistrictInfoUI") as CanvasLayer
+
+	if canvas == null:
+		canvas = CanvasLayer.new()
+		canvas.name = "DistrictInfoUI"
+		canvas.layer = 10
+		add_child(canvas)
+
+	var panel := PanelContainer.new()
+	panel.name = "TrafficLegend"
+
+	# Закрепляем панель в правом верхнем углу окна.
+	panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	panel.offset_left = -245
+	panel.offset_top = 140
+	panel.offset_right = -20
+	panel.offset_bottom = 330
+
+	panel.custom_minimum_size = Vector2(225, 190)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.z_index = 100
+
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#15232D", 0.96)
+	style.border_color = Color("#426273")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(8)
+	style.content_margin_left = 14
+	style.content_margin_right = 14
+	style.content_margin_top = 12
+	style.content_margin_bottom = 12
+	panel.add_theme_stylebox_override("panel", style)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 9)
+	panel.add_child(layout)
+
+	var title := Label.new()
+	title.text = "ЗАГРУЖЕННОСТЬ ДОРОГ"
+	title.add_theme_color_override("font_color", Color("#D8EAF2"))
+	title.add_theme_font_size_override("font_size", 13)
+	layout.add_child(title)
+
+	_add_traffic_legend_item(layout, Color("#2D9B83"), "0–2 · Свободно")
+	_add_traffic_legend_item(layout, Color("#8BAF55"), "3–4 · Низкая")
+	_add_traffic_legend_item(layout, Color("#D6A52C"), "5–6 · Средняя")
+	_add_traffic_legend_item(layout, Color("#E58A36"), "7–8 · Высокая")
+	_add_traffic_legend_item(layout, Color("#D45B55"), "9–10 · Критическая")
+
+	canvas.add_child(panel)
+
+
+func _add_traffic_legend_item(
+	container: VBoxContainer,
+	color: Color,
+	description: String
+) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+
+	var color_sample := ColorRect.new()
+	color_sample.color = color
+	color_sample.custom_minimum_size = Vector2(25, 9)
+	color_sample.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(color_sample)
+
+	var label := Label.new()
+	label.text = description
+	label.add_theme_color_override(
+		"font_color",
+		Color("#B9CCD5")
+	)
+	label.add_theme_font_size_override("font_size", 12)
+	row.add_child(label)
+
+	container.add_child(row)

@@ -6,13 +6,13 @@
 [ext_resource type="Script" uid="uid://biuifx7x2v14t" path="res://scripts/map/river_map.gd" id="3_hmuwv"]
 [ext_resource type="Script" uid="uid://chg4dggbds6aw" path="res://scripts/districts/district_map.gd" id="3_x0p5q"]
 [ext_resource type="Script" uid="uid://cykoubdc16dqt" path="res://scripts/roads/road_map.gd" id="4_wpf3x"]
+[ext_resource type="Script" uid="uid://bde8vtlqj0hv7" path="res://scripts/infrastructure/traffic_signals_map.gd" id="5_sig"]
 
 [node name="OmskMap" type="Node2D" unique_id=263615989]
 script = ExtResource("1_m8rg3")
 
 [node name="MapBackground" type="Node2D" parent="." unique_id=646162732]
 script = ExtResource("1_bg")
-corner_color = null
 
 [node name="RiverMap" type="Node2D" parent="." unique_id=1786264751]
 script = ExtResource("3_hmuwv")
@@ -23,6 +23,9 @@ congestion_level = 3
 
 [node name="DistrictMap" type="Node2D" parent="." unique_id=960637820]
 script = ExtResource("3_x0p5q")
+
+[node name="TrafficSignalsMap" type="Node2D" parent="." unique_id=1837462905]
+script = ExtResource("5_sig")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1920141765]
 script = ExtResource("2_cam")
