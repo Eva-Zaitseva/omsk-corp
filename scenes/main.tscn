@@ -1,22 +1,36 @@
-﻿[gd_scene format=3 uid="uid://c5kxn3hvvvusx"]
+[gd_scene format=3 uid="uid://c5kxn3hvvvusx"]
 
 [ext_resource type="Script" uid="uid://dsp0b6cdbdskn" path="res://scripts/terminal.gd" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://bs5fvmtc2rtjp" path="res://scripts/menu.gd" id="1_tbgi4"]
 [ext_resource type="Script" uid="uid://davvb1bfl0ppt" path="res://scripts/objects/street_lamp.gd" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://b6x8vgrm7xxjm" path="res://scripts/file_manager.gd" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://tquaync1r3s0" path="res://scripts/programable_object.gd" id="4_jyhfs"]
-[ext_resource type="Script" uid="uid://dbblrr7i3wqf1" path="res://scripts/s.gd" id="6_o6xl0"]
 [ext_resource type="Script" uid="uid://bt8ullu0ktgks" path="res://scripts/stats.gd" id="6_tefeu"]
 [ext_resource type="Script" uid="uid://c1yyx21i2iku3" path="res://scripts/objects/crosswalk.gd" id="6_tipki"]
 [ext_resource type="Resource" uid="uid://cb5a7wa6ad6n" path="res://resources/intersection.tres" id="7_85g3d"]
 [ext_resource type="PackedScene" uid="uid://b7xi8iixr4oup" path="res://scenes/map/omsk_map.tscn" id="8_map"]
+[ext_resource type="Theme" uid="uid://bocs0theme0mk" path="res://resources/theme/ocs_theme.tres" id="9_theme"]
+[ext_resource type="CodeHighlighter" uid="uid://lua_hl_ocs_01" path="res://resources/theme/lua_highlighter.tres" id="10_lua"]
 
 [sub_resource type="Resource" id="Resource_sugp2"]
 script = ExtResource("2_0wfyh")
 metadata/_custom_type_script = "uid://davvb1bfl0ppt"
 
-[sub_resource type="LuaSyntaxHighlighter" id="LuaSyntaxHighlighter_o5qli"]
-fill_editor_colors_callable = Callable()
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_terminal_panel"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.0588235, 0.109804, 0.141176, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.247059, 0.360784, 0.415686, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="Resource" id="Resource_tbgi4"]
 script = ExtResource("2_0wfyh")
@@ -26,6 +40,15 @@ metadata/_custom_type_script = "uid://davvb1bfl0ppt"
 script = ExtResource("6_tipki")
 metadata/_custom_type_script = "uid://c1yyx21i2iku3"
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sidebar"]
+content_margin_left = 14.0
+content_margin_top = 18.0
+content_margin_right = 14.0
+content_margin_bottom = 18.0
+bg_color = Color(0.0588235, 0.109804, 0.141176, 1)
+border_width_right = 1
+border_color = Color(0.247059, 0.360784, 0.415686, 1)
+
 [node name="main" type="Control" unique_id=1990544893]
 layout_mode = 3
 anchors_preset = 15
@@ -33,49 +56,27 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+theme = ExtResource("9_theme")
 
-[node name="Menu" type="Control" parent="." unique_id=319540804]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1148927001]
 layout_mode = 1
-anchor_right = 0.082
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 0.55999756
-script = ExtResource("1_tbgi4")
-
-[node name="ComputerBtn" type="Button" parent="Menu" unique_id=850890717]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.039
-offset_bottom = -0.12000275
-text = "╨Ъ╨Ю╨Ь╨Я╨м╨о╨в╨Х╨а"
-
-[node name="MapBtn" type="Button" parent="Menu" unique_id=1798382839]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.039
-offset_top = 66.0
-offset_bottom = 65.88
-text = "╨Ъ╨Р╨а╨в╨Р"
-
-[node name="Analytics" type="Button" parent="Menu" unique_id=909552633]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.039
-offset_top = 130.0
-offset_bottom = 129.88
-text = "╨Р╨╜╨░╨╗╨╕╤В╨╕╨║╨░"
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.043137256, 0.07058824, 0.09411765, 1)
 
 [node name="Terminal" type="Control" parent="." unique_id=491276956]
 visible = false
 layout_mode = 1
-anchor_left = 0.082
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.55999756
+offset_left = 220.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_o5qli")
 object = SubResource("Resource_sugp2")
 
@@ -86,54 +87,73 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_terminal_panel")
+
+[node name="Header" type="HBoxContainer" parent="Terminal" unique_id=1120477001]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 58.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="TerminalTitle" type="Label" parent="Terminal/Header" unique_id=1920113002]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.458824, 0.721569, 0.815686, 1)
+theme_override_font_sizes/font_size = 13
+text = "ТЕРМИНАЛ УПРАВЛЕНИЯ"
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="Terminal/Header" unique_id=155433811]
+layout_mode = 2
+text = "НАЗАД"
 
 [node name="CodeEdit" type="CodeEdit" parent="Terminal" unique_id=1545451277]
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.725
-syntax_highlighter = SubResource("LuaSyntaxHighlighter_o5qli")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Terminal" unique_id=1762443986]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.72400004
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 1.079956
-offset_right = -8.0
+offset_left = 20.0
+offset_top = 70.0
+offset_right = -20.0
+offset_bottom = -20.0
+gutters_draw_line_numbers = true
+gutters_zero_pad_line_numbers = false
+gutters_line_numbers_min_digits = 3
+indent_use_spaces = true
+indent_size = 4
+indent_automatic = true
+auto_brace_completion_enabled = true
+syntax_highlighter = ExtResource("10_lua")
 
-[node name="Run" type="Button" parent="Terminal" unique_id=1280174249]
+[node name="RichTextLabel" type="RichTextLabel" parent="Terminal" unique_id=1762443986]
+visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.666
-anchor_right = 0.057000004
-anchor_bottom = 0.72700006
-offset_top = -0.2800293
-offset_right = 0.56599426
-offset_bottom = -0.16003418
-text = "╨Ч╨Р╨Я╨г╨б╨Ъ"
-
-[node name="Back" type="Button" parent="Terminal" unique_id=155433811]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.666
-anchor_right = 0.057000004
-anchor_bottom = 0.72700006
-offset_left = 120.0
-offset_top = -0.2800293
-offset_right = 120.565994
-offset_bottom = -0.16003418
-text = "╨Э╨Р╨Ч╨Р╨Ф"
+anchor_top = 0.62
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 38.0
+offset_right = -20.0
+offset_bottom = -20.0
+bbcode_enabled = true
+scroll_following = true
 
 [node name="FileManager" type="Control" parent="." unique_id=1450208241 node_paths=PackedStringArray("buttons")]
 visible = false
 layout_mode = 1
-anchor_left = 0.082
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.55999756
+offset_left = 220.0
 offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("3_sugp2")
 objects = Array[ExtResource("4_jyhfs")]([SubResource("Resource_tbgi4"), SubResource("Resource_85g3d"), ExtResource("7_85g3d")])
 buttons = [NodePath("GridContainer/Button"), NodePath("GridContainer/Button2"), NodePath("GridContainer/Button3"), NodePath("GridContainer/Button4"), NodePath("GridContainer/Button5"), NodePath("GridContainer/Button6"), NodePath("GridContainer/Button7"), NodePath("GridContainer/Button8")]
@@ -187,95 +207,192 @@ custom_minimum_size = Vector2(0.83, 0)
 layout_mode = 2
 text = "asdfaf"
 
+[node name="Stats" type="Control" parent="." unique_id=450305085]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_tefeu")
+
+[node name="Title" type="Label" parent="Stats" unique_id=1502138801]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 22.0
+offset_right = -28.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.458824, 0.721569, 0.815686, 1)
+theme_override_font_sizes/font_size = 13
+text = "ПОКАЗАТЕЛИ ГОРОДА"
+vertical_alignment = 1
+
+[node name="Card" type="PanelContainer" parent="Stats" unique_id=1958736021]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 76.0
+offset_right = -28.0
+offset_bottom = 76.0
+grow_horizontal = 2
+custom_minimum_size = Vector2(0, 300)
+mouse_filter = 2
+
+[node name="IlluminationLabel" type="Label" parent="Stats" unique_id=1975123424]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 52.0
+offset_top = 100.0
+offset_right = -52.0
+offset_bottom = 126.0
+grow_horizontal = 2
+text = "Освещение"
+
+[node name="TrafficJamLabel" type="Label" parent="Stats" unique_id=818114589]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 52.0
+offset_top = 144.0
+offset_right = -52.0
+offset_bottom = 170.0
+grow_horizontal = 2
+text = "Освещение"
+
+[node name="EnergyConsuptionLabel" type="Label" parent="Stats" unique_id=1616023056]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 52.0
+offset_top = 188.0
+offset_right = -52.0
+offset_bottom = 214.0
+grow_horizontal = 2
+text = "Освещение"
+
+[node name="EnergyGenerationLabel" type="Label" parent="Stats" unique_id=721736732]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 52.0
+offset_top = 232.0
+offset_right = -52.0
+offset_bottom = 258.0
+grow_horizontal = 2
+text = "Освещение"
+
+[node name="HourLabel" type="Label" parent="Stats" unique_id=1842098387]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 52.0
+offset_top = 276.0
+offset_right = -52.0
+offset_bottom = 302.0
+grow_horizontal = 2
+text = "Освещение"
+
 [node name="Map" type="Control" parent="." unique_id=360119127]
 visible = false
 layout_mode = 1
-anchor_left = 0.082
-anchor_right = 0.99600005
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.55999756
-offset_top = 4.0
-offset_right = -0.32006836
-script = ExtResource("6_o6xl0")
+offset_left = 220.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="MapCanvas" type="CanvasLayer" parent="Map"]
-visible = false
-layer = -1
-
-[node name="OmskMap" parent="Map/MapCanvas" instance=ExtResource("8_map")]
-
-[node name="Panel" type="Panel" parent="Map" unique_id=1302828682]
-visible = false
-modulate = Color(0.6862745, 0.47843137, 0.8117647, 1)
+[node name="MapViewportContainer" type="SubViewportContainer" parent="Map" unique_id=1665192033]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+stretch = true
 
-[node name="Button" type="Button" parent="Map" unique_id=1546213902]
-layout_mode = 0
-offset_left = 198.0
-offset_top = 163.0
-offset_right = 448.0
-offset_bottom = 298.0
-text = "╨Э╨Х╨Ъ╨б╨в"
+[node name="SubViewport" type="SubViewport" parent="Map/MapViewportContainer" unique_id=1148290045]
+handle_input_locally = true
+size = Vector2i(1146, 768)
+render_target_update_mode = 4
 
-[node name="Stats" type="Control" parent="." unique_id=450305085]
-layout_mode = 1
-anchor_left = 0.11100001
+[node name="OmskMap" parent="Map/MapViewportContainer/SubViewport" unique_id=601193660 instance=ExtResource("8_map")]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1704483921]
+layer = 50
+
+[node name="Menu" type="Control" parent="UILayer" unique_id=319540804]
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 6.8799896
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("6_tefeu")
+mouse_filter = 2
+script = ExtResource("1_tbgi4")
 
-[node name="IlluminationLabel" type="Label" parent="Stats" unique_id=1975123424]
-layout_mode = 0
-offset_left = 131.0
-offset_top = 194.0
-offset_right = 171.0
-offset_bottom = 217.0
-text = "╨Ю╤Б╨▓╨╡╤Й╨╡╨╜╨╕╨╡"
+[node name="Sidebar" type="PanelContainer" parent="UILayer/Menu" unique_id=1489302216]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 220.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sidebar")
 
-[node name="TrafficJamLabel" type="Label" parent="Stats" unique_id=818114589]
-layout_mode = 0
-offset_left = 131.0
-offset_top = 232.0
-offset_right = 226.0
-offset_bottom = 255.0
-text = "╨Ю╤Б╨▓╨╡╤Й╨╡╨╜╨╕╨╡"
+[node name="Nav" type="VBoxContainer" parent="UILayer/Menu/Sidebar" unique_id=1817745023]
+layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="EnergyConsuptionLabel" type="Label" parent="Stats" unique_id=1616023056]
-layout_mode = 0
-offset_left = 131.0
-offset_top = 269.0
-offset_right = 226.0
-offset_bottom = 292.0
-text = "╨Ю╤Б╨▓╨╡╤Й╨╡╨╜╨╕╨╡"
+[node name="Title" type="Label" parent="UILayer/Menu/Sidebar/Nav" unique_id=1577018629]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.458824, 0.721569, 0.815686, 1)
+theme_override_font_sizes/font_size = 17
+text = "OMSK CORPORATE"
+horizontal_alignment = 1
 
-[node name="EnergyGenerationLabel" type="Label" parent="Stats" unique_id=721736732]
-layout_mode = 0
-offset_left = 131.0
-offset_top = 301.0
-offset_right = 226.0
-offset_bottom = 324.0
-text = "╨Ю╤Б╨▓╨╡╤Й╨╡╨╜╨╕╨╡"
+[node name="Subtitle" type="Label" parent="UILayer/Menu/Sidebar/Nav" unique_id=1399258304]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.505882, 0.607843, 0.643137, 1)
+theme_override_font_sizes/font_size = 10
+text = "CITY INFRASTRUCTURE CONTROL"
+horizontal_alignment = 1
 
-[node name="HourLabel" type="Label" parent="Stats" unique_id=1842098387]
-layout_mode = 0
-offset_left = 131.0
-offset_top = 341.0
-offset_right = 226.0
-offset_bottom = 364.0
-text = "╨Ю╤Б╨▓╨╡╤Й╨╡╨╜╨╕╨╡"
+[node name="Separator" type="HSeparator" parent="UILayer/Menu/Sidebar/Nav" unique_id=1348122698]
+layout_mode = 2
 
-[connection signal="pressed" from="Menu/ComputerBtn" to="Menu" method="_on_computer_btn_pressed"]
-[connection signal="pressed" from="Menu/MapBtn" to="Menu" method="_on_map_btn_pressed"]
-[connection signal="pressed" from="Menu/Analytics" to="Menu" method="_on_analytics_pressed"]
+[node name="ComputerBtn" type="Button" parent="UILayer/Menu/Sidebar/Nav" unique_id=850890717]
+layout_mode = 2
+text = "КОМПЬЮТЕР"
+
+[node name="MapBtn" type="Button" parent="UILayer/Menu/Sidebar/Nav" unique_id=1798382839]
+layout_mode = 2
+text = "КАРТА"
+
+[node name="Analytics" type="Button" parent="UILayer/Menu/Sidebar/Nav" unique_id=909552633]
+layout_mode = 2
+text = "АНАЛИТИКА"
+
+[node name="Spacer" type="Control" parent="UILayer/Menu/Sidebar/Nav" unique_id=1910477725]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Hint" type="Label" parent="UILayer/Menu/Sidebar/Nav" unique_id=1241938548]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.505882, 0.607843, 0.643137, 1)
+theme_override_font_sizes/font_size = 10
+text = "OCS // DEVELOPMENT BUILD 0.1"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Terminal/Header/Back" to="Terminal" method="_back"]
 [connection signal="text_changed" from="Terminal/CodeEdit" to="Terminal" method="_on_code_edit_text_changed"]
-[connection signal="pressed" from="Terminal/Run" to="Terminal" method="_on_run_btn_pressed"]
-[connection signal="pressed" from="Terminal/Back" to="Terminal" method="_back"]
-[connection signal="pressed" from="Map/Button" to="Map" method="_on_button_pressed"]
+[connection signal="pressed" from="UILayer/Menu/Sidebar/Nav/ComputerBtn" to="UILayer/Menu" method="_on_computer_btn_pressed"]
+[connection signal="pressed" from="UILayer/Menu/Sidebar/Nav/MapBtn" to="UILayer/Menu" method="_on_map_btn_pressed"]
+[connection signal="pressed" from="UILayer/Menu/Sidebar/Nav/Analytics" to="UILayer/Menu" method="_on_analytics_pressed"]

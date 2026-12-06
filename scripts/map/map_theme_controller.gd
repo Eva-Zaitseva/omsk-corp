@@ -264,6 +264,44 @@ func is_day_mode() -> bool:
 	return current_theme == ThemeMode.DAY
 
 
+# Применяет результат игрового часа к карте:
+# освещённость распределяется по округам, загруженность — по дорогам.
+func apply_simulation(
+	illumination: float,
+	traffic_jam: float,
+	hour: int
+) -> void:
+	# Освещённость: 0..1 -> уровень округа.
+	var lighting_level := "unknown"
+
+	if illumination >= 0.66:
+		lighting_level = "high"
+	elif illumination >= 0.33:
+		lighting_level = "medium"
+	elif illumination > 0.01:
+		lighting_level = "low"
+
+	if districts != null:
+		for i in range(districts.districts.size()):
+			var district: Dictionary = districts.districts[i]
+			district["lighting_level"] = lighting_level
+			districts.districts[i] = district
+
+	# Загруженность: пробки 0..5 -> шкала 0..10.
+	if roads != null:
+		var jam_level := clampi(roundi(traffic_jam * 2.0), 0, 10)
+		roads.set_congestion_level(jam_level)
+
+	# День/ночь по часу: с 9 до 19 — день.
+	var should_be_day := hour >= 9 and hour < 19
+
+	if should_be_day != is_day_mode():
+		current_theme = ThemeMode.DAY if should_be_day else ThemeMode.NIGHT
+
+	apply_theme()
+	_update_layers_panel()
+
+
 func apply_theme() -> void:
 	var palette: Dictionary
 
@@ -777,7 +815,7 @@ func _update_traffic_panel() -> void:
 	if roads == null or traffic_status_label == null:
 		return
 
-	var level := roads.congestion_level
+	var level: int = roads.congestion_level
 
 	traffic_status_label.text = (
 		"Загруженность: %d/10 · %s"
@@ -928,7 +966,7 @@ func _update_street_panel(level: int) -> void:
 
 	street_name_label.text = selected_street_name
 
-	var is_individual := roads.street_congestion.has(
+	var is_individual: bool = roads.street_congestion.has(
 		selected_street_name
 	)
 

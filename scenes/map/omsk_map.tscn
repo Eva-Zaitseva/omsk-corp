@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://chg4dggbds6aw" path="res://scripts/districts/district_map.gd" id="3_x0p5q"]
 [ext_resource type="Script" uid="uid://cykoubdc16dqt" path="res://scripts/roads/road_map.gd" id="4_wpf3x"]
 [ext_resource type="Script" uid="uid://bde8vtlqj0hv7" path="res://scripts/infrastructure/traffic_signals_map.gd" id="5_sig"]
+[ext_resource type="Script" path="res://scripts/map/time_advance_control.gd" id="6_time"]
 
 [node name="OmskMap" type="Node2D" unique_id=263615989]
 script = ExtResource("1_m8rg3")
@@ -26,6 +27,9 @@ script = ExtResource("3_x0p5q")
 
 [node name="TrafficSignalsMap" type="Node2D" parent="." unique_id=1837462905]
 script = ExtResource("5_sig")
+
+[node name="TimeAdvance" type="Node2D" parent="." unique_id=1954011223]
+script = ExtResource("6_time")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1920141765]
 script = ExtResource("2_cam")

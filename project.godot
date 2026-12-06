@@ -11,13 +11,13 @@ config_version=5
 [application]
 
 config/name="OmskCorp"
-run/main_scene="uid://c5kxn3hvvvusx"
+run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
-GameProcess="*uid://c4ro3sq7bgofv"
+GameProcess="*res://scripts/game_process.gd"
 
 [display]
 
