@@ -198,7 +198,11 @@ offset_top = 4.0
 offset_right = -0.32006836
 script = ExtResource("6_o6xl0")
 
-[node name="OmskMap" parent="Map" instance=ExtResource("8_map")]
+[node name="MapCanvas" type="CanvasLayer" parent="Map"]
+visible = false
+layer = -1
+
+[node name="OmskMap" parent="Map/MapCanvas" instance=ExtResource("8_map")]
 
 [node name="Panel" type="Panel" parent="Map" unique_id=1302828682]
 visible = false
