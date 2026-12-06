@@ -5,7 +5,7 @@ signal signal_selected(signal_id: String, longitude: float, latitude: float)
 signal signal_deselected
 signal signals_visibility_changed(is_visible: bool)
 
-@export var data_path: String = "res://data/infrastructure/omsk_traffic_signals.json"
+@export var data_path: String = "res://data/infrastructure/omsk_traffic_signals.geojson"
 @export var road_map_path: NodePath = NodePath("../RoadMap")
 
 @export_group("Appearance")
@@ -40,6 +40,7 @@ func _ready() -> void:
 	call_deferred("load_signals")
 
 
+
 func load_signals() -> void:
 	if road_map == null:
 		road_map = get_node_or_null(road_map_path) as RoadMap
@@ -61,22 +62,187 @@ func load_signals() -> void:
 	var parsed = JSON.parse_string(file.get_as_text())
 	file.close()
 
-	if not parsed is Array:
-		push_error("TrafficSignalsMap: JSON должен содержать массив объектов")
+	if parsed == null:
+		push_error("TrafficSignalsMap: ошибка чтения JSON")
 		return
 
+	var source_items: Array = []
+	var skipped_count := 0
+
+	# --------------------------------------------------------
+	# GEOJSON: FeatureCollection
+	# --------------------------------------------------------
+
+	if parsed is Dictionary and parsed.get("type", "") == "FeatureCollection":
+		var features = parsed.get("features", [])
+
+		if not features is Array:
+			push_error("TrafficSignalsMap: некорректный массив features")
+			return
+
+		for feature in features:
+			if not feature is Dictionary:
+				skipped_count += 1
+				continue
+
+			var geometry = feature.get("geometry", {})
+
+			if not geometry is Dictionary:
+				skipped_count += 1
+				continue
+
+			if geometry.get("type", "") != "Point":
+				skipped_count += 1
+				continue
+
+			var coordinates = geometry.get("coordinates", [])
+
+			if not coordinates is Array or coordinates.size() < 2:
+				skipped_count += 1
+				continue
+
+			var properties = feature.get("properties", {})
+
+			if not properties is Dictionary:
+				properties = {}
+
+			var signal_id := str(
+				properties.get("@id", "")
+			)
+
+			if signal_id.is_empty():
+				signal_id = str(
+					properties.get("osm_id", "")
+				)
+
+			if signal_id.is_empty():
+				signal_id = str(
+					feature.get("id", "")
+				)
+
+			var longitude := float(coordinates[0])
+			var latitude := float(coordinates[1])
+
+			if signal_id.is_empty():
+				signal_id = "signal_%.7f_%.7f" % [
+					longitude,
+					latitude
+				]
+
+			source_items.append({
+				"id": signal_id,
+				"lon": longitude,
+				"lat": latitude
+			})
+
+	# --------------------------------------------------------
+	# ОДИНОЧНЫЙ GEOJSON FEATURE
+	# --------------------------------------------------------
+
+	elif parsed is Dictionary and parsed.get("type", "") == "Feature":
+		var geometry = parsed.get("geometry", {})
+
+		if geometry is Dictionary and geometry.get("type", "") == "Point":
+			var coordinates = geometry.get("coordinates", [])
+
+			if coordinates is Array and coordinates.size() >= 2:
+				var properties = parsed.get("properties", {})
+
+				if not properties is Dictionary:
+					properties = {}
+
+				var signal_id := str(properties.get("@id", ""))
+
+				if signal_id.is_empty():
+					signal_id = str(properties.get("osm_id", ""))
+
+				if signal_id.is_empty():
+					signal_id = str(parsed.get("id", ""))
+
+				var longitude := float(coordinates[0])
+				var latitude := float(coordinates[1])
+
+				if signal_id.is_empty():
+					signal_id = "signal_%.7f_%.7f" % [
+						longitude,
+						latitude
+					]
+
+				source_items.append({
+					"id": signal_id,
+					"lon": longitude,
+					"lat": latitude
+				})
+			else:
+				skipped_count += 1
+		else:
+			skipped_count += 1
+
+	# --------------------------------------------------------
+	# СТАРЫЕ ФОРМАТЫ: ARRAY И OVERPASS JSON
+	# --------------------------------------------------------
+
+	elif parsed is Array:
+		source_items = parsed
+
+	elif parsed is Dictionary and parsed.has("elements"):
+		var elements = parsed.get("elements", [])
+
+		if elements is Array:
+			source_items = elements
+		else:
+			push_error("TrafficSignalsMap: некорректный массив elements")
+			return
+
+	else:
+		push_error("TrafficSignalsMap: неподдерживаемый формат GeoJSON/JSON")
+		return
+
+	# --------------------------------------------------------
+	# ПРОЕКЦИЯ И ЗАГРУЗКА СВЕТОФОРОВ
+	# --------------------------------------------------------
+
 	var projection: Dictionary = road_map._get_map_projection()
+
 	signals.clear()
 
-	for item in parsed:
+	var seen_ids: Dictionary = {}
+	var seen_positions: Dictionary = {}
+
+	for item in source_items:
 		if not item is Dictionary:
+			skipped_count += 1
 			continue
 
-		var longitude := float(item.get("lon", 0.0))
-		var latitude := float(item.get("lat", 0.0))
+		if item.has("type") and str(item["type"]) != "node":
+			continue
+
+		if not item.has("lon") or not item.has("lat"):
+			skipped_count += 1
+			continue
+
+		var longitude := float(item["lon"])
+		var latitude := float(item["lat"])
+
 		var signal_id := str(item.get("id", ""))
 
 		if signal_id.is_empty():
+			signal_id = "signal_%.7f_%.7f" % [
+				longitude,
+				latitude
+			]
+
+		# Убираем дубликаты по ID.
+		if seen_ids.has(signal_id):
+			continue
+
+		# Убираем дубликаты по координатам.
+		var position_key := "%.7f_%.7f" % [
+			longitude,
+			latitude
+		]
+
+		if seen_positions.has(position_key):
 			continue
 
 		var geographic_point := [[longitude, latitude]]
@@ -87,7 +253,11 @@ func load_signals() -> void:
 		)
 
 		if projected.is_empty():
+			skipped_count += 1
 			continue
+
+		seen_ids[signal_id] = true
+		seen_positions[position_key] = true
 
 		signals.append({
 			"id": signal_id,
@@ -99,7 +269,11 @@ func load_signals() -> void:
 	_update_toggle_button()
 	queue_redraw()
 
+	print("--------------------------------")
 	print("Загружено светофоров: ", signals.size())
+	print("Пропущено записей: ", skipped_count)
+	print("--------------------------------")
+
 
 
 func _draw() -> void:
@@ -267,7 +441,7 @@ func _create_info_panel() -> void:
 
 	info_panel = PanelContainer.new()
 	info_panel.name = "TrafficSignalInfo"
-	info_panel.position = Vector2(24, 90)
+	info_panel.position = Vector2(24, 300)
 	info_panel.custom_minimum_size = Vector2(280, 0)
 	info_panel.visible = false
 	info_layer.add_child(info_panel)

@@ -25,6 +25,15 @@ var roads: RoadMap
 
 var traffic_signals: TrafficSignalsMap
 
+var layers_panel: PanelContainer
+
+var roads_toggle: CheckButton
+var rivers_toggle: CheckButton
+var signals_toggle: CheckButton
+var lights_toggle: CheckButton
+
+var city_lights_visible: bool = true
+
 var theme_button: Button
 
 var district_panel: PanelContainer
@@ -119,23 +128,32 @@ func _ready() -> void:
 	background = get_node_or_null(background_path) as MapBackground
 	rivers = get_node_or_null(rivers_path) as RiverMap
 	districts = get_node_or_null(districts_path) as DistrictMap
+	roads = get_node_or_null(roads_path) as RoadMap
+	traffic_signals = get_node_or_null("TrafficSignalsMap") as TrafficSignalsMap
+
 	if districts != null:
 		districts.district_selected.connect(_on_district_selected)
 		districts.district_deselected.connect(_on_district_deselected)
-	roads = get_node_or_null(roads_path) as RoadMap
-
-	traffic_signals = get_node_or_null("TrafficSignalsMap") as TrafficSignalsMap
 
 	if roads != null:
 		roads.street_selected.connect(_on_street_selected)
 		roads.street_deselected.connect(_on_street_deselected)
+
+	# Убираем отдельную кнопку светофоров:
+	# теперь ими управляет общая панель слоёв.
+	if traffic_signals != null:
+		if traffic_signals.toggle_button != null:
+			traffic_signals.toggle_button.hide()
 
 	_create_theme_button()
 	_create_district_panel()
 	_create_traffic_panel()
 	_create_street_panel()
 	_create_traffic_legend()
+	_create_layers_panel()
+
 	apply_theme()
+	_update_layers_panel()
 
 
 func _create_theme_button() -> void:
@@ -303,7 +321,9 @@ func _apply_districts(palette: Dictionary) -> void:
 	districts.border_color = palette["district_border"]
 	districts.border_width = palette["district_border_width"]
 	districts.selection_color = palette["district_selection"]
-	districts.set_lights_enabled(not is_day_mode())
+	districts.set_lights_enabled(
+		city_lights_visible and not is_day_mode()
+	)
 
 	var colors: Array = palette["district_fill"]
 
@@ -1034,3 +1054,186 @@ func _add_traffic_legend_item(
 	row.add_child(label)
 
 	container.add_child(row)
+
+
+# ============================================================
+# ПАНЕЛЬ УПРАВЛЕНИЯ СЛОЯМИ КАРТЫ
+# ============================================================
+
+func _create_layers_panel() -> void:
+	var canvas := get_node_or_null("DistrictInfoUI") as CanvasLayer
+
+	if canvas == null:
+		canvas = CanvasLayer.new()
+		canvas.name = "DistrictInfoUI"
+		canvas.layer = 10
+		add_child(canvas)
+
+	layers_panel = PanelContainer.new()
+	layers_panel.name = "MapLayersPanel"
+
+	layers_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	layers_panel.offset_left = 24
+	layers_panel.offset_top = 24
+	layers_panel.offset_right = 280
+	layers_panel.offset_bottom = 270
+
+	layers_panel.custom_minimum_size = Vector2(256, 0)
+
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("#152630", 0.97)
+	panel_style.border_color = Color("#52788A")
+	panel_style.set_border_width_all(1)
+	panel_style.set_corner_radius_all(8)
+	panel_style.content_margin_left = 16
+	panel_style.content_margin_right = 16
+	panel_style.content_margin_top = 14
+	panel_style.content_margin_bottom = 14
+
+	layers_panel.add_theme_stylebox_override("panel", panel_style)
+	canvas.add_child(layers_panel)
+
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 9)
+	layers_panel.add_child(content)
+
+	var header := Label.new()
+	header.text = "СЛОИ КАРТЫ"
+	header.add_theme_font_size_override("font_size", 13)
+	header.add_theme_color_override(
+		"font_color",
+		Color("#75B8D0")
+	)
+	content.add_child(header)
+
+	var separator := HSeparator.new()
+	content.add_child(separator)
+
+	roads_toggle = _create_layer_toggle(
+		content,
+		"Дорожная сеть",
+		roads != null and roads.visible
+	)
+	roads_toggle.toggled.connect(_on_roads_layer_toggled)
+
+	rivers_toggle = _create_layer_toggle(
+		content,
+		"Реки и водоёмы",
+		rivers != null and rivers.visible
+	)
+	rivers_toggle.toggled.connect(_on_rivers_layer_toggled)
+
+	signals_toggle = _create_layer_toggle(
+		content,
+		"Светофоры",
+		traffic_signals != null and traffic_signals.signals_visible
+	)
+	signals_toggle.toggled.connect(_on_signals_layer_toggled)
+
+	lights_toggle = _create_layer_toggle(
+		content,
+		"Городское освещение",
+		city_lights_visible
+	)
+	lights_toggle.toggled.connect(_on_lights_layer_toggled)
+
+	var hint := Label.new()
+	hint.text = "Освещение отображается в ночном режиме"
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.add_theme_font_size_override("font_size", 10)
+	hint.add_theme_color_override(
+		"font_color",
+		Color("#829BA8")
+	)
+	content.add_child(hint)
+
+
+func _create_layer_toggle(
+	container: VBoxContainer,
+	title: String,
+	initial_state: bool
+) -> CheckButton:
+	var toggle := CheckButton.new()
+
+	toggle.text = title
+	toggle.button_pressed = initial_state
+	toggle.focus_mode = Control.FOCUS_NONE
+	toggle.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	toggle.add_theme_font_size_override("font_size", 13)
+
+	toggle.add_theme_color_override(
+		"font_color",
+		Color("#B7C9D2")
+	)
+
+	toggle.add_theme_color_override(
+		"font_hover_color",
+		Color("#FFFFFF")
+	)
+
+	toggle.add_theme_color_override(
+		"font_pressed_color",
+		Color("#FFFFFF")
+	)
+
+	toggle.add_theme_color_override(
+		"font_focus_color",
+		Color("#B7C9D2")
+	)
+
+	container.add_child(toggle)
+
+	return toggle
+
+
+func _update_layers_panel() -> void:
+	if roads_toggle != null:
+		roads_toggle.set_pressed_no_signal(
+			roads != null and roads.visible
+		)
+
+	if rivers_toggle != null:
+		rivers_toggle.set_pressed_no_signal(
+			rivers != null and rivers.visible
+		)
+
+	if signals_toggle != null:
+		signals_toggle.set_pressed_no_signal(
+			traffic_signals != null
+			and traffic_signals.signals_visible
+		)
+
+	if lights_toggle != null:
+		lights_toggle.set_pressed_no_signal(city_lights_visible)
+
+
+func _on_roads_layer_toggled(enabled: bool) -> void:
+	if roads == null:
+		return
+
+	roads.visible = enabled
+
+
+func _on_rivers_layer_toggled(enabled: bool) -> void:
+	if rivers == null:
+		return
+
+	rivers.visible = enabled
+
+
+func _on_signals_layer_toggled(enabled: bool) -> void:
+	if traffic_signals == null:
+		return
+
+	traffic_signals.set_signals_visible(enabled)
+
+
+func _on_lights_layer_toggled(enabled: bool) -> void:
+	city_lights_visible = enabled
+
+	if districts == null:
+		return
+
+	districts.set_lights_enabled(
+		city_lights_visible and not is_day_mode()
+	)
