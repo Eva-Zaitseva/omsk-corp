@@ -10,8 +10,11 @@ func open_file(object: ProgrammbleObject) -> void:
 	terminal.object = object
 	terminal.visible = true
 	visible = false
-	terminal.code_edit.text = GameProcess.scripts.get(object.get_class(), object.get_help())
-
+	if GameProcess.scripts.get(object.name(), null) == null:
+		print("OBJECT GOVNA")
+		GameProcess.scripts[object.name()] = object.get_help()
+	terminal.code_edit.text = GameProcess.scripts[object.name()]
+		
 func _ready() -> void:
 	for btn in buttons:
 		btn.visible = false

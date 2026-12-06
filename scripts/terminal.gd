@@ -75,7 +75,8 @@ func _on_code_edit_text_changed() -> void:
 	if object == null:
 		return
 
-	GameProcess.scripts[object.get_class()] = code_edit.text
+	# Ключ по имени объекта: так же, как в GameProcess.update() и FileManager.
+	GameProcess.scripts[object.name()] = code_edit.text
 
 
 func _on_run_btn_pressed() -> void:
@@ -87,8 +88,7 @@ func _on_run_btn_pressed() -> void:
 
 	var player_code := code_edit.text
 
-	# Сохраняем код, даже если он не изменился через signal.
-	GameProcess.scripts[object.get_class()] = player_code
+	GameProcess.scripts[object.name()] = player_code
 
 	_append_line(">>> запуск: " + object.name())
 
@@ -104,15 +104,10 @@ func _on_run_btn_pressed() -> void:
 
 	var result = lua.do_string(player_code)
 
-	if lua.has_method("get_last_error"):
-		var err = lua.get_last_error()
-		if err != null and str(err) != "":
-			_append_line("!! " + str(err))
-
 	_append_line(">>> выполнено")
 
-	if result != null:
-		_append_line("result: " + str(result))
+	if result is LuaError:
+		_append_line("!! " + str(result))
 
 	_append_line("")
 
