@@ -36,7 +36,7 @@ func get_help() -> String:
 			var words = next_line.split(" ")
 			for word in words:
 				if word.begins_with(API_PREFIX) or word.begins_with(ENV_PREFIX):
-					help_text += "# " +  word.replace(API_PREFIX, "") + " - " + line.replace("## ", "") + "\n"
+					help_text += "-- " +  word.replace(API_PREFIX, "") + " - " + line.replace("## ", "") + "\n"
 	return help_text
 	
 func get_os_globals(globals) -> void:
