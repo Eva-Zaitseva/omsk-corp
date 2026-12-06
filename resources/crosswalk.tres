@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Crosswalk" format=3 uid="uid://cwfx5qacbqjdd"]
+
+[ext_resource type="Script" uid="uid://c1yyx21i2iku3" path="res://scripts/objects/crosswalk.gd" id="1_kuu11"]
+
+[resource]
+script = ExtResource("1_kuu11")
+count = 100
+power = 1
+metadata/_custom_type_script = "uid://c1yyx21i2iku3"
